@@ -628,11 +628,11 @@ esaurimento"</y:NodeLabel>
     <node id="n49">
       <data key="d6">
         <y:UMLNoteNode>
-          <y:Geometry height="420.0" width="690.4281290341123" x="-1405.2735329341317" y="2169.849700598803"/>
+          <y:Geometry height="420.0" width="740.0" x="-1405.2735329341317" y="2169.849700598803"/>
           <y:Fill color="#CCFFFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="366.29042053222656" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="577.8018798828125" x="4.0" xml:space="preserve" y="26.85478973388672">University position types – SKOS vocabulary vocab:it-university-position-types (ptype-it:)
-- every ptype-it: concept is a ac:PositionType (⊑ org:Role ⊑ skos:Concept) and is
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="366.29042053222656" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="627.8018798828125" x="4.0" xml:space="preserve" y="26.85478973388672">University position types – SKOS vocabulary vocab:it-university-position-types (ptype-it:)
+- every ptype-it: concept is a ac:PositionType (⊑ skos:Concept; ⊑ org:Role in alignments.ttl) and is
   skos:inScheme the scheme (drawn only for the two top concepts)
 - hierarchy with skos:broader (skos:narrower in the TTL); a group may be used
   when the source gives no detail

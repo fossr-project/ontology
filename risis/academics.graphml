@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:java="http://www.yworks.com/xml/yfiles-common/1.0/java" xmlns:sys="http://www.yworks.com/xml/yfiles-common/markup/primitives/2.0" xmlns:x="http://www.yworks.com/xml/yfiles-common/markup/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:y="http://www.yworks.com/xml/graphml" xmlns:yed="http://www.yworks.com/xml/yed/3" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://www.yworks.com/xml/schema/graphml/1.1/ygraphml.xsd">
   <!--Created by yEd 3.25.1-->
   <key attr.name="Description" attr.type="string" for="graph" id="d0"/>
@@ -141,7 +141,7 @@
         <y:ProxyAutoBoundsNode>
           <y:Realizers active="0">
             <y:GroupNode>
-              <y:Geometry height="358.8717622985987" width="585.00621789462" x="124.84254832483862" y="725.5656869244374"/>
+              <y:Geometry height="380.9714982922041" width="585.00621789462" x="124.84254832483862" y="725.5656869244374"/>
               <y:Fill color="#FFFFFF" transparent="false"/>
               <y:BorderStyle color="#000000" type="line" width="1.0"/>
               <y:NodeLabel alignment="right" autoSizePolicy="node_width" backgroundColor="#B7B69E" borderDistance="0.0" fontFamily="Dialog" fontSize="15" fontStyle="bold" hasLineColor="false" height="24.430143356323242" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#000000" verticalTextPosition="bottom" visible="true" width="585.00621789462" x="0.0" xml:space="preserve" y="0.0">Prefixes   </y:NodeLabel>
@@ -169,13 +169,15 @@
         <node id="n11::n0">
           <data key="d6">
             <y:ShapeNode>
-              <y:Geometry height="22.2421875" width="31.4345703125" x="390.1895207910868" y="1030.0502106976307"/>
+              <y:Geometry height="22.2421875" width="31.4345703125" x="390.1895207910868" y="1052.1499466912362"/>
               <y:Fill hasColor="false" transparent="false"/>
               <y:BorderStyle hasColor="false" type="line" width="1.0"/>
-              <y:NodeLabel alignment="left" autoSizePolicy="content" borderDistance="0.0" fontFamily="Dialog" fontSize="16" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="287.2965679168701" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="b" textColor="#000000" verticalTextPosition="bottom" visible="true" width="485.7769775390625" x="-227.17120361328125" xml:space="preserve" y="-265.0543804168701">ac:     https://w3id.org/fossr/onto/academic-career/
+              <y:NodeLabel alignment="left" autoSizePolicy="content" borderDistance="0.0" fontFamily="Dialog" fontSize="16" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="309.3963039104755" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="b" textColor="#000000" verticalTextPosition="bottom" visible="true" width="485.7769775390625" x="-227.17120361328125" xml:space="preserve" y="-287.1541164104755">ac:     https://w3id.org/fossr/onto/academic-career/
 doc:    https://w3id.org/fossr/onto/documents/
+fid:    https://w3id.org/fossr/onto/identifiers/
 rec:    https://w3id.org/fossr/onto/bibliographic-records/
 org:    http://www.w3.org/ns/org#
+foaf:   http://xmlns.com/foaf/0.1/
 skos:   http://www.w3.org/2004/02/skos/core#
 rdf:    http://www.w3.org/1999/02/22-rdf-syntax-ns#
 rdfs:   http://www.w3.org/2000/01/rdf-schema#
@@ -183,13 +185,37 @@ xsd:    http://www.w3.org/2001/XMLSchema#
 orgtype:     https://w3id.org/fossr/vocab/organization-types/
 uni-type-it: https://w3id.org/fossr/vocab/it-university-types/
 vocab:  https://w3id.org/fossr/vocab/
-dct:    http://purl.org/dc/terms/
-:       (examples)</y:NodeLabel>
+dct:    http://purl.org/dc/terms/</y:NodeLabel>
               <y:Shape type="rectangle"/>
             </y:ShapeNode>
           </data>
         </node>
       </graph>
+    </node>
+    <node id="n200">
+      <data key="d4" xml:space="preserve"/>
+      <data key="d5" xml:space="preserve">UMLNote</data>
+      <data key="d6">
+        <y:UMLNoteNode>
+          <y:Geometry height="294.40000000000003" width="480.0" x="124.84254832483862" y="1131.537449223036"/>
+          <y:Fill color="#CCFFFF" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="1.0"/>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="278.40000000000003" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="456.0" x="10.0" xml:space="preserve" y="8.0">ALIGNMENTS
+Principle: terms used in the data (e.g. instantiated
+classes) are FOSSR terms, defined in the modules;
+external terms not used in the data appear only in the
+alignment module, alignments.ttl, with the axioms that
+link FOSSR terms to them. These are (1) superclasses
+of FOSSR classes, e.g. org:Membership for ac:Position,
+and (2) external classes that correspond to FOSSR
+classes, e.g. org:Organization for ac:Organization.
+Standard vocabularies (SKOS, Dublin Core, PRISM) are
+used directly.
+
+In grey: external classes of type (1). Those of type (2)
+are not drawn: see alignments.ttl.</y:NodeLabel>
+        </y:UMLNoteNode>
+      </data>
     </node>
     <node id="n12">
       <data key="d6">
@@ -249,10 +275,10 @@ dct:    http://purl.org/dc/terms/
     <node id="n17">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="44.0" width="175.6" x="167.5862394966705" y="436.30083344695936"/>
+          <y:Geometry height="44.0" width="167.0" x="171.8862394966705" y="436.30083344695936"/>
           <y:Fill color="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="132.32028198242188" x="21.639859008789074" xml:space="preserve" y="9.103978157043457">org:Organization</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="124.05026435852051" x="21.474867820739746" xml:space="preserve" y="9.103978157043457">ac:Organization</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
@@ -260,10 +286,10 @@ dct:    http://purl.org/dc/terms/
     <node id="n18">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="44.0" width="227.2" x="-9.62685765801129" y="633.7946662871042"/>
+          <y:Geometry height="44.0" width="158.4" x="24.773142341988702" y="633.7946662871042"/>
           <y:Fill color="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="184.9763946533203" x="21.111802673339838" xml:space="preserve" y="9.103978157043457">org:FormalOrganization</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="117.71225114302202" x="20.343874428488995" xml:space="preserve" y="9.103978157043457">ac:Institution</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
@@ -271,10 +297,10 @@ dct:    http://purl.org/dc/terms/
     <node id="n19">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="44.0" width="227.2" x="303.7456572721486" y="636.3008334469594"/>
+          <y:Geometry height="44.0" width="218.6" x="308.0456572721486" y="636.3008334469594"/>
           <y:Fill color="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="176.91236877441406" x="25.14381561279299" xml:space="preserve" y="9.103978157043457">org:OrganizationalUnit</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="168.87089746648616" x="24.86455126675692" xml:space="preserve" y="9.103978157043457">ac:OrganizationalUnit</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
@@ -296,26 +322,25 @@ dct:    http://purl.org/dc/terms/
           <y:Geometry height="440.0" width="1120.0" x="-147.83210257350194" y="-132.61064351865775"/>
           <y:Fill color="#CCFFFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="385.35833740234375" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="704.7952880859375" x="4.0" xml:space="preserve" y="27.320831298828125">W3C Organization Ontology (ORG) – org: http://www.w3.org/ns/org#  (W3C Recommendation, 16 Jan 2014)
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="385.35833740234375" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="704.7952880859375" x="4.0" xml:space="preserve" y="27.320831298828125">Organizations (ac:) – aligned to the W3C Organization Ontology (ORG) in alignments.ttl
 
-org:Organization – an organized group of people sharing a common purpose.
-   Nel nostro dominio: la classe generale di ogni organizzazione.
-org:FormalOrganization – an organization recognized in the world at large, in particular in legal
-   jurisdictions, with its own rights and responsibilities (ha personalità giuridica).
+ac:Organization (⊑ org:Organization) – the general class of every organization and unit.
+ac:Institution (⊑ org:FormalOrganization) – an organization recognized in legal jurisdictions,
+   with its own rights and responsibilities (ha personalità giuridica).
    Nel nostro dominio: università, CNR, fondazioni, aziende.
-org:OrganizationalUnit – a part of a larger formal organization, recognized only within it and
-   with no legal personality of its own.
+ac:OrganizationalUnit (⊑ org:OrganizationalUnit) – a part of an institution, recognized only
+   within it and with no legal personality of its own.
    Nel nostro dominio: scuole/facoltà, dipartimenti universitari, dipartimenti e istituti CNR,
    gruppi di ricerca, laboratori.
 
 Proprietà
-org:hasUnit (inversa org:unitOf) – un'organizzazione contiene un'unità (es. UniBo hasUnit DISI).
-org:hasSubOrganization (inversa org:subOrganizationOf) – contenimento generale tra organizzazioni;
-   org:hasUnit ⊑ org:hasSubOrganization.
-org:transitiveSubOrganizationOf – chiusura transitiva di org:subOrganizationOf
+ac:hasUnit (inversa ac:isUnitOf) – un'organizzazione contiene un'unità (es. UniBo hasUnit DISI).
+ac:hasSubOrganization (inversa ac:isSubOrganizationOf) – contenimento generale tra organizzazioni;
+   ac:hasUnit ⊑ ac:hasSubOrganization.
+ac:isTransitiveSubOrganizationOf – chiusura transitiva di ac:isSubOrganizationOf
    (es. gruppo → istituto → dipartimento CNR → CNR).
-org:classification – classificazione dell'organizzazione con un concetto SKOS; per il tipo usiamo
-   la sottoproprietà ac:hasOrganizationType (es. university, department, researchGroup, laboratory).</y:NodeLabel>
+ac:hasOrganizationType (⊑ org:classification) – tipo dell'organizzazione con un concetto SKOS
+   (es. university, department, researchGroup, laboratory).</y:NodeLabel>
         </y:UMLNoteNode>
       </data>
     </node>
@@ -323,7 +348,7 @@ org:classification – classificazione dell'organizzazione con un concetto SKOS;
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="44.0" width="106.8" x="-302.85558311000636" y="-24.472610848012522"/>
-          <y:Fill color="#FFFF00" transparent="false"/>
+          <y:Fill color="#D9D9D9" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="67.20014953613281" x="19.79992523193357" xml:space="preserve" y="9.103978157043457">org:Role</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
@@ -336,9 +361,9 @@ org:classification – classificazione dell'organizzazione con un concetto SKOS;
           <y:Geometry height="470.0" width="703.078003992016" x="-2045.9187265641617" y="-542.0"/>
           <y:Fill color="#CCFFFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="461.6300048828125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="654.87158203125" x="4.0" xml:space="preserve" y="4.18499755859375">Position = continuous service at an institution with a position type (W3C ORG org:Membership)
- ac:atInstitution ⊑ org:organization – the institution (legal entity: università, CNR, azienda)
- ac:hasPositionType ⊑ org:role – qualifica (one vocabulary per sector: universities, EPR)
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="461.6300048828125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="654.87158203125" x="4.0" xml:space="preserve" y="4.18499755859375">Position = continuous service at an institution with a position type (⊑ org:Membership, alignments.ttl)
+ ac:atInstitution – the institution (ac:Institution, legal entity: università, CNR, azienda)
+ ac:hasPositionType – qualifica (one vocabulary per sector: universities, EPR)
  ac:hasEmploymentType – tipo di rapporto: permanent, fixed-term, non-employment (e.g. assegno)
 NEW Position when the institution, the position type or the employment type changes,
  or when the service is interrupted (e.g. RTDb -&gt; associato; move to another university;
@@ -349,13 +374,13 @@ Within a Position, each with its own dates:
  ac:hasRegimePeriod -&gt; ac:hasRegime: full-time, definite-time, part-time
  ac:atSite – site of a unit membership (e.g. Cesena, Catania)
 Offices without employment (vicedirettore CINI, socio GRIN, direttore di istituto CNR):
- plain org:Membership with org:role (vocab. to be defined).
+ not modelled in this version.
 ac:hasDisciplinaryCategory: subproperties and discipline subclasses at the top.
 ac:hasUnitMembership (TTL only): superproperty of hasHomeUnitMembership
   and hasSecondment.
 ac:CoAuthorshipRelation: one per pair of scholars (ac:concerns, exactly 2),
-  with their common publication records and their number.
-Periods: ac:TimeBoundedEntity ⊒ Position, UnitMembership, RegimePeriod (offices: via domain)
+  with their common documents and their number; derived on demand, not materialised.
+Periods: ac:TimeBoundedEntity ⊒ Position, UnitMembership, RegimePeriod
  ac:startDate / ac:endDate – precision given by the datatype: xsd:gYear "2015", xsd:gYearMonth
    "2021-03", xsd:date "2021-03-01" (range not declared in OWL; checked in SHACL)
  no ac:startDate = start unknown; ac:isOngoing true = in progress (as of the data);
@@ -378,9 +403,20 @@ Periods: ac:TimeBoundedEntity ⊒ Position, UnitMembership, RegimePeriod (office
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="44.0" width="158.4" x="-336.23210257350195" y="128.06893079709872"/>
-          <y:Fill color="#FFFF00" transparent="false"/>
+          <y:Fill color="#D9D9D9" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="129.90428161621094" x="14.24785919189452" xml:space="preserve" y="9.103978157043457">org:Membership</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n90">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="44.0" width="132.6" x="-2117.7" y="225.0"/>
+          <y:Fill color="#D9D9D9" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="102.0676498413086" x="15.2661750793457" xml:space="preserve" y="9.103978157043457">foaf:Person</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
@@ -454,10 +490,10 @@ Periods: ac:TimeBoundedEntity ⊒ Position, UnitMembership, RegimePeriod (office
     <node id="n32">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="44.0" width="106.8" x="-310.43210257350194" y="633.7946662871042"/>
+          <y:Geometry height="44.0" width="98.2" x="-306.1321025735019" y="633.7946662871042"/>
           <y:Fill color="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="62.12812805175781" x="22.33593597412107" xml:space="preserve" y="9.103978157043457">org:Site</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="54.362112045288086" x="21.91894397735596" xml:space="preserve" y="9.103978157043457">ac:Site</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
@@ -477,7 +513,7 @@ Periods: ac:TimeBoundedEntity ⊒ Position, UnitMembership, RegimePeriod (office
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="44.0" width="106.8" x="-1398.1211697312162" y="625.2432087950372"/>
-          <y:Fill color="#FFFF00" transparent="false"/>
+          <y:Fill color="#D9D9D9" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="67.20014953613281" x="19.799925231933685" xml:space="preserve" y="9.103978157043457">org:Role</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
@@ -525,12 +561,11 @@ ac:PositionType, ac:EmploymentType, ac:Regime).</y:NodeLabel>
           <y:Geometry height="132.0" width="380.0" x="899.5329390324392" y="568.3008334469594"/>
           <y:Fill color="#CCFFFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="118.40750122070312" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="346.8867492675781" x="4.0" xml:space="preserve" y="6.7962493896484375">ac:hasOrganizationType ⊑ org:classification
-(as ac:hasPositionType ⊑ org:role); not functional.
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="118.40750122070312" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="346.8867492675781" x="4.0" xml:space="preserve" y="6.7962493896484375">ac:hasOrganizationType (⊑ org:classification
+in alignments.ttl); not functional.
 Values: concepts of type ac:OrganizationType
 (orgtype:, uni-type-it:): see academics-vocabularies
-.graphml / academics-vocabularies.ttl.
-Data without a reasoner: state org:classification too.</y:NodeLabel>
+.graphml / academics-vocabularies.ttl.</y:NodeLabel>
         </y:UMLNoteNode>
       </data>
     </node>
@@ -651,7 +686,7 @@ are subproperties of ac:hasScientificDisciplinarySector.</y:NodeLabel>
     </node>
     <node id="n49">
       <data key="d4" xml:space="preserve"/>
-      <data key="d5" xml:space="preserve"><![CDATA[UMLNote]]></data>
+      <data key="d5" xml:space="preserve">UMLNote</data>
       <data key="d6">
         <y:UMLNoteNode>
           <y:Geometry height="74.70263671875" width="179.3120435967303" x="-1756.1928982208483" y="203.55550798793035"/>
@@ -661,51 +696,17 @@ are subproperties of ac:hasScientificDisciplinarySector.</y:NodeLabel>
         </y:UMLNoteNode>
       </data>
     </node>
-    <node id="n50">
-      <data key="d6">
-        <y:ShapeNode>
-          <y:Geometry height="43.0" width="126.0949682107173" x="-2123.3706696079234" y="430.72167664670656"/>
-          <y:Fill color="#CCFFCC" transparent="false"/>
-          <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="78.16017150878906" x="23.96739835096423" xml:space="preserve" y="8.603978157043457">xsd:string</y:NodeLabel>
-          <y:Shape type="parallelogram"/>
-        </y:ShapeNode>
-      </data>
-    </node>
-    <node id="n51">
-      <data key="d6">
-        <y:ShapeNode>
-          <y:Geometry height="43.0" width="126.0949682107173" x="-2123.3706696079234" y="481.96261757934894"/>
-          <y:Fill color="#CCFFCC" transparent="false"/>
-          <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="78.16017150878906" x="23.96739835096423" xml:space="preserve" y="8.603978157043457">xsd:string</y:NodeLabel>
-          <y:Shape type="parallelogram"/>
-        </y:ShapeNode>
-      </data>
-    </node>
-    <node id="n52">
-      <data key="d6">
-        <y:ShapeNode>
-          <y:Geometry height="43.0" width="126.0949682107173" x="-2123.3706696079234" y="533.2035585119913"/>
-          <y:Fill color="#CCFFCC" transparent="false"/>
-          <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="78.16017150878906" x="23.96739835096423" xml:space="preserve" y="8.603978157043457">xsd:string</y:NodeLabel>
-          <y:Shape type="parallelogram"/>
-        </y:ShapeNode>
-      </data>
-    </node>
     <node id="n53">
       <data key="d6">
         <y:UMLNoteNode>
-          <y:Geometry height="150.0" width="486.27411902594804" x="-2364.5958889912945" y="911.694731885169"/>
+          <y:Geometry height="150.0" width="526.274119025948" x="-2364.5958889912945" y="911.694731885169"/>
           <y:Fill color="#CCFFFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="137.4754180908203" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="467.51031494140625" x="4.0" xml:space="preserve" y="6.262290954589844">Identifiers of the scholar (strings), subproperties of ac:identifier
-(not used directly; all identifiers: ?p rdfs:subPropertyOf ac:identifier):
-ac:orcid – ORCID iD, bare form 0000-0000-0000-0000
-ac:scopusAuthorId, ac:wosResearcherId – one or more
-IRIS: ac:hasIrisId -&gt; ac:InstitutionalIdentifier (value + university:
-each university has its own IRIS, the ID is valid only there).
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="137.4754180908203" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="l" textColor="#000000" verticalTextPosition="bottom" visible="true" width="467.51031494140625" x="4.0" xml:space="preserve" y="6.262290954589844">Identifiers of the scholar: fid:hasIdentifier -&gt; fid:Identifier
+(shared identifiers module: identifiers.ttl, identifiers.graphml):
+a SKOS concept of its identifier scheme (skos:inScheme, e.g. ORCID iD,
+Scopus author ID, WoS ResearcherID, IRIS ID) with the value as skos:notation.
+IRIS IDs also have fid:issuedBy (the university that assigned them).
 Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLabel>
         </y:UMLNoteNode>
       </data>
@@ -713,32 +714,10 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
     <node id="n54">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="44.0" width="261.6" x="-2145.8195608782435" y="704.4533788712729"/>
+          <y:Geometry height="44.0" width="158.4" x="-2094.2195608782436" y="704.4533788712729"/>
           <y:Fill color="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="185.4083709716797" x="38.09581451416034" xml:space="preserve" y="9.103978157043457">ac:InstitutionalIdentifier</y:NodeLabel>
-          <y:Shape type="roundrectangle"/>
-        </y:ShapeNode>
-      </data>
-    </node>
-    <node id="n55">
-      <data key="d6">
-        <y:ShapeNode>
-          <y:Geometry height="43.0" width="126.0949682107173" x="-2150.1689667449104" y="598.5"/>
-          <y:Fill color="#CCFFCC" transparent="false"/>
-          <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="78.16017150878906" x="23.96739835096423" xml:space="preserve" y="8.603978157043457">xsd:string</y:NodeLabel>
-          <y:Shape type="parallelogram"/>
-        </y:ShapeNode>
-      </data>
-    </node>
-    <node id="n56">
-      <data key="d6">
-        <y:ShapeNode>
-          <y:Geometry height="44.0" width="227.2" x="-2128.619560878243" y="837.694731885169"/>
-          <y:Fill color="#FFFF00" transparent="false"/>
-          <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="184.9763946533203" x="21.111802673339753" xml:space="preserve" y="9.103978157043457">org:FormalOrganization</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="99.83527667705829" x="29.28236166147086" xml:space="preserve" y="9.103978157043457">fid:Identifier</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
@@ -752,6 +731,18 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="78.16017150878906" x="23.967398350964118" xml:space="preserve" y="8.603978157043457">xsd:string</y:NodeLabel>
           <y:Shape type="parallelogram"/>
         </y:ShapeNode>
+      </data>
+    </node>
+    <node id="n58">
+      <data key="d4" xml:space="preserve"/>
+      <data key="d5" xml:space="preserve">UMLNote</data>
+      <data key="d6">
+        <y:UMLNoteNode>
+          <y:Geometry height="74.70263671875" width="179.3120435967303" x="-1320.5688627830623" y="1011.0"/>
+          <y:Fill color="#CCFFFF" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="1.0"/>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="c" textColor="#000000" verticalTextPosition="bottom" visible="true" width="741.6813354492188" x="-281.18464592624423" xml:space="preserve" y="24.455296516418457">non impazziamo a instanziarla quando generiamo il KG. Lo faremo con query SPARQL alla bisogna</y:NodeLabel>
+        </y:UMLNoteNode>
       </data>
     </node>
     <edge id="e0" source="n0" target="n3">
@@ -941,7 +932,7 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           </y:Path>
           <y:LineStyle color="#000080" type="line" width="1.0"/>
           <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="92.43218994140625" x="12.033984273081444" xml:space="preserve" y="34.29270288008115">org:hasUnit<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="84.0292635830966" x="16.235447452236272" xml:space="preserve" y="34.29270288008115">ac:hasUnit<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -970,7 +961,7 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           </y:Path>
           <y:LineStyle color="#000080" type="line" width="1.0"/>
           <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="187.36038208007812" x="-153.68019727090768" xml:space="preserve" y="-99.15471935272217">org:hasSubOrganization<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="0.0" distance="10.0" distanceToCenter="false" position="center" ratio="0.5" segment="1"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="178.84400107643822" x="-189.42200676908772" xml:space="preserve" y="-99.15471935272217">ac:hasSubOrganization<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="0.0" distance="10.0" distanceToCenter="false" position="center" ratio="0.5" segment="1"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -985,7 +976,7 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           </y:Path>
           <y:LineStyle color="#000080" type="line" width="1.0"/>
           <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="248.92852783203125" x="-26.016992725653267" xml:space="preserve" y="-99.15471935272217">org:transitiveSubOrganizationOf<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="0.0" distance="10.0" distanceToCenter="false" position="center" ratio="0.757286632018784" segment="1"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="256.95848034274195" x="-0.03196898100861745" xml:space="preserve" y="-99.15471935272217">ac:isTransitiveSubOrganizationOf<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="0.0" distance="10.0" distanceToCenter="false" position="center" ratio="0.757286632018784" segment="1"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -1010,6 +1001,18 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="121.84025573730469" x="-60.920105368870736" xml:space="preserve" y="-141.9678476952891">rdfs:subClassOf<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="6.283185307179586" distance="10.0" distanceToCenter="false" position="center" ratio="0.3254177750737211" segment="0"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e90" source="n0" target="n90">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0">
+            </y:Path>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="custom" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="121.84025573730469" x="-330.0" xml:space="preserve" y="-150.0">rdfs:subClassOf<y:LabelModel><y:SmartEdgeLabelModel autoRotationEnabled="false" defaultAngle="0.0" defaultDistance="10.0"/></y:LabelModel><y:ModelParameter><y:SmartEdgeLabelModelParameter angle="6.283185307179586" distance="10.0" distanceToCenter="false" position="right" ratio="0.5" segment="0"/></y:ModelParameter><y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -1054,7 +1057,7 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
           <y:LineStyle color="#000080" type="line" width="1.0"/>
           <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="129.5042724609375" x="101.50059141080303" xml:space="preserve" y="-12.896030681153434">org:organization<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="centered" modelPosition="center" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="72.84615325927734" x="129.8296510116331" xml:space="preserve" y="-12.896030681153434">ac:atUnit<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -1494,7 +1497,7 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           </y:Path>
           <y:LineStyle color="#000080" type="line" width="1.0"/>
           <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="194.7044219970703" x="12.892070458082799" xml:space="preserve" y="31.385970203224588">rec:hasPublicationRecord<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="186.59173774719238" x="16.948412583021764" xml:space="preserve" y="31.385970203224588">rec:hasAttributedRecord<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -1510,72 +1513,13 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e61" source="n0" target="n50">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="-13.996249835203798" sy="-6.079156800252804" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#008000" type="line" width="1.0"/>
-          <y:Arrows source="transparent_circle" target="white_delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#008000" verticalTextPosition="bottom" visible="true" width="62.88014221191406" x="-308.6300209621197" xml:space="preserve" y="-16.79360198102654">ac:orcid<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e62" source="n0" target="n51">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="-12.14650931624169" sy="10.568507870405938" tx="0.0" ty="0.0">
-            <y:Point x="-1804.8538826347287" y="503.46261757934894"/>
-          </y:Path>
-          <y:LineStyle color="#008000" type="line" width="1.0"/>
-          <y:Arrows source="transparent_circle" target="white_delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#008000" verticalTextPosition="bottom" visible="true" width="144.6883087158203" x="-331.698199924341" xml:space="preserve" y="18.56039453567405">ac:scopusAuthorId<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e63" source="n0" target="n52">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="-10.296768797279583" sy="11.493378129886878" tx="0.0" ty="0.0">
-            <y:Point x="-1811.3649692614752" y="554.7035585119913"/>
-          </y:Path>
-          <y:LineStyle color="#008000" type="line" width="1.0"/>
-          <y:Arrows source="transparent_circle" target="white_delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#008000" verticalTextPosition="bottom" visible="true" width="154.57632446289062" x="-340.7195034211959" xml:space="preserve" y="62.31042263754409">ac:wosResearcherId<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
     <edge id="e64" source="n0" target="n54">
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="-18.435627080712948" sy="12.603222441264109" tx="0.0" ty="-22.0"/>
           <y:LineStyle color="#000080" type="line" width="1.0"/>
           <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="90.5601806640625" x="-292.8015166103737" xml:space="preserve" y="119.48438010874611">ac:hasIrisId<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e65" source="n54" target="n55">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="-22.03125" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#008000" type="line" width="1.0"/>
-          <y:Arrows source="transparent_circle" target="white_delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#008000" verticalTextPosition="bottom" visible="true" width="105.63221740722656" x="-78.54653665840124" xml:space="preserve" y="-42.28036851571642">skos:notation<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e66" source="n54" target="n56">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="22.0" tx="0.0" ty="-22.0"/>
-          <y:LineStyle color="#000080" type="line" width="1.0"/>
-          <y:Arrows source="circle" target="delta"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="110.52822875976562" x="-51.78847135343449" xml:space="preserve" y="35.46722932247303">ac:assignedBy<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000080" verticalTextPosition="bottom" visible="true" width="128.29358927408853" x="-311.6682209153867" xml:space="preserve" y="119.48438010874611">fid:hasIdentifier<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -1587,6 +1531,19 @@ Matricola: ac:employeeNumber on ac:Position (scope: ac:atInstitution).</y:NodeLa
           <y:LineStyle color="#008000" type="line" width="1.0"/>
           <y:Arrows source="transparent_circle" target="white_delta"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" distance="2.0" fontFamily="Dialog" fontSize="16" fontStyle="plain" hasLineColor="false" height="25.792043685913086" horizontalTextPosition="center" iconTextGap="4" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#008000" verticalTextPosition="bottom" visible="true" width="161.26434326171875" x="-10.313236801797757" xml:space="preserve" y="-87.35358774743793">ac:employeeNumber<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e68" source="n12" target="n58">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#000000" type="dashed" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" verticalTextPosition="bottom" visible="true" width="4.0" x="190.1535568613224" y="72.64312123894979">
+            <y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/>
+          </y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>

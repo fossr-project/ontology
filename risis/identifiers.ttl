@@ -1,0 +1,48 @@
+@prefix agent: <https://w3id.org/fossr/data/agent/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fid: <https://w3id.org/fossr/onto/identifiers/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fossr/onto/identifiers> a owl:Ontology ;
+    rdfs:label "FOSSR Identifiers module"@en ;
+    rdfs:comment "Shared module for identifiers (ORCID iD, Scopus author ID, Web of Science ResearcherID, IRIS ID, DOI, Scopus EID, ISSN, ISBN, ...), used by the other FOSSR modules: scholars (academic-career), records of the data sources (bibliographic-records) and, in the future, documents. An identifier is a node (fid:Identifier): a SKOS concept of the identifier scheme it belongs to (skos:inScheme), with its value as skos:notation. The schemes are in a separate vocabulary (identifiers-vocabularies.ttl). Identifier nodes are shared by everything that has the same identifier and have deterministic IRIs, https://w3id.org/fossr/data/identifier/{scheme}/{value} (for schemes whose values are unique only within an issuer, such as IRIS: .../{scheme}/{issuer}/{value}), so that the same ORCID iD of a scholar and of a Scopus author profile is the same node. Generated from the identifiers Graffoo diagram (identifiers.graphml)."@en ;
+    dct:creator <https://orcid.org/0000-0001-6577-5606> ;
+    dct:publisher agent:fossr , agent:istc-cnr ;
+    owl:versionInfo "0.1 (2026-12-15)" ;
+    owl:imports <https://w3id.org/fossr/vocab/identifier-schemes> .
+
+
+#################################################################
+#    External terms (declarations only)
+#################################################################
+
+skos:Concept a owl:Class .
+skos:ConceptScheme a owl:Class .
+skos:inScheme a owl:ObjectProperty .
+skos:notation a owl:DatatypeProperty .
+
+
+#################################################################
+#    Identifiers
+#################################################################
+
+fid:Identifier a owl:Class ;
+    rdfs:subClassOf skos:Concept ,
+        [ a owl:Restriction ; owl:onProperty skos:inScheme ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass skos:ConceptScheme ] ,
+        [ a owl:Restriction ; owl:onProperty skos:notation ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ;
+    rdfs:label "identifier"@en , "identificativo"@it ;
+    rdfs:comment "An identifier (e.g. an ORCID iD, a Scopus author ID, a DOI, an ISSN, an IRIS ID), modelled as a concept of the identifier scheme it belongs to (skos:inScheme: the kind of identifier, e.g. idscheme:orcid); its value is the skos:notation, as in the source (e.g. \"0000-0001-6577-5606\", without https://orcid.org/; formats checked in SHACL). Within a scheme a value identifies one identifier, except for schemes whose values are assigned independently by several issuers (e.g. IRIS, one installation per university): for these, the issuer is given by fid:issuedBy and the value is unique only together with it."@en .
+
+fid:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en , "ha identificativo"@it ;
+    rdfs:comment "Links an entity (e.g. a scholar, a source record, a document) to one of its identifiers. The domain is not declared: the property is shared by all the FOSSR modules. Constraints on the identifiers of an entity (e.g. at most one ORCID iD per scholar) are checked in SHACL."@en ;
+    rdfs:range fid:Identifier .
+
+fid:issuedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "issued by"@en , "rilasciato da"@it ;
+    rdfs:comment "Links an identifier to the organization that issued it, for schemes whose values are assigned independently by several issuers: e.g. an IRIS ID to the university whose IRIS installation assigned it. Required for these schemes (e.g. idscheme:iris) and not used for schemes with a single issuer (e.g. ORCID, Scopus), whose issuer is given on the scheme (dct:creator); checked in SHACL. The range is not declared, so that this module does not depend on the module that defines organizations (ac:Organization in academic-career): it is checked in SHACL."@en ;
+    rdfs:domain fid:Identifier .

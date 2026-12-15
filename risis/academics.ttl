@@ -4,8 +4,7 @@
 @prefix ac: <https://w3id.org/fossr/onto/academic-career/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix doc: <https://w3id.org/fossr/onto/documents/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fid: <https://w3id.org/fossr/onto/identifiers/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -14,10 +13,10 @@
 
 <https://w3id.org/fossr/onto/academic-career> a owl:Ontology ;
     rdfs:label "FOSSR Academic career module"@en ;
-    rdfs:comment "Entity-level module: scholars, their positions (service at an institution, with position type, employment type, working-time regime and disciplinary categories), the units they belong to over time, their offices, and the organizations involved. Built on the W3C Organization Ontology (org:Membership). Organizations are org:FormalOrganization and their units org:OrganizationalUnit, typed (ac:hasOrganizationType, a subproperty of org:classification) with concepts of type ac:OrganizationType. Generated from the academics Graffoo diagram (academics.graphml)."@en ;
+    rdfs:comment "Entity-level module: scholars, their positions (service at an institution, with position type, employment type, working-time regime and disciplinary categories), the units they belong to over time, and the organizations involved: institutions (ac:Institution) and their organizational units (ac:OrganizationalUnit), typed (ac:hasOrganizationType) with concepts of type ac:OrganizationType. The organizational part follows the W3C Organization Ontology (ORG); the alignments to ORG, FOAF and DOLCE are in a separate file (alignments.ttl), so that this module does not depend on them. Generated from the academics Graffoo diagram (academics.graphml)."@en ;
     dct:creator <https://orcid.org/0000-0001-6577-5606> ;
     dct:publisher agent:fossr , agent:istc-cnr ;
-    owl:versionInfo "1.2-draft (2026-11-20)" ;
+    owl:versionInfo "1.4-draft (2026-12-15)" ;
     owl:imports <https://w3id.org/fossr/vocab/academic-disciplines> ,
                 <https://w3id.org/fossr/vocab/academics> ,
                 <https://w3id.org/fossr/vocab/academics-organizations> .
@@ -29,19 +28,9 @@
 
 skos:Concept a owl:Class .
 skos:altLabel a owl:AnnotationProperty .
-skos:notation a owl:DatatypeProperty .
-foaf:Person a owl:Class .
-org:Membership a owl:Class .
-org:Organization a owl:Class .
-org:FormalOrganization a owl:Class .
-org:Role a owl:Class .
-org:Site a owl:Class .
 doc:Document a owl:Class .
-org:member a owl:ObjectProperty .
-org:hasMembership a owl:ObjectProperty .
-org:organization a owl:ObjectProperty .
-org:role a owl:ObjectProperty .
-org:classification a owl:ObjectProperty .
+fid:Identifier a owl:Class .
+fid:hasIdentifier a owl:ObjectProperty .
 
 
 #################################################################
@@ -49,9 +38,8 @@ org:classification a owl:ObjectProperty .
 #################################################################
 
 ac:Scholar a owl:Class ;
-    rdfs:subClassOf foaf:Person ;
     rdfs:label "scholar"@en , "studioso"@it ;
-    rdfs:comment "A person who works or has worked in research or higher education: university professors and researchers, researchers and technologists of research organizations, researchers in companies."@en .
+    rdfs:comment "A person who works or has worked in research or higher education: university professors and researchers, researchers and technologists of research organizations, researchers in companies. Its identifiers (ORCID iD, Scopus author ID, Web of Science ResearcherID, IRIS IDs) are given with fid:hasIdentifier."@en .
 
 ac:firstName a owl:DatatypeProperty ;
     rdfs:label "first name"@en , "nome"@it ;
@@ -67,7 +55,7 @@ ac:lastName a owl:DatatypeProperty ;
 
 ac:wrote a owl:ObjectProperty ;
     rdfs:label "wrote"@en , "ha scritto"@it ;
-    rdfs:comment "Entity-level authorship: links a scholar to a document (doc:Document) they wrote. Source records are linked to scholars through rec:hasPublicationRecord instead."@en ;
+    rdfs:comment "Entity-level authorship: links a scholar to a document (doc:Document) they wrote. Source records are linked to scholars through rec:hasAttributedRecord (records that attribute the publication to the scholar) and rec:hasAuthorProfile instead."@en ;
     rdfs:domain ac:Scholar ;
     rdfs:range doc:Document .
 
@@ -79,33 +67,30 @@ ac:isWrittenBy a owl:ObjectProperty ;
     rdfs:range ac:Scholar .
 
 ac:Position a owl:Class ;
-    rdfs:subClassOf org:Membership , ac:TimeBoundedEntity ;
+    rdfs:subClassOf ac:TimeBoundedEntity ;
     rdfs:label "position"@en , "posizione"@it ;
-    rdfs:comment "Continuous service of a scholar (org:member) at an institution (ac:atInstitution: the legal entity, e.g. a university, CNR, a company) with a given position type (ac:hasPositionType, e.g. associate professor, CNR researcher level III) and employment type (ac:hasEmploymentType, e.g. fixed-term), during a period (ac:startDate, ac:endDate, ac:isOngoing). A new position starts when the institution, the position type or the employment type changes, or when the service is interrupted: e.g. RTDb -> associate professor at the same university, a move to another university, the stabilisation of a fixed-term researcher. Within a position, each with its own dates: the home units (ac:hasHomeUnitMembership; units of the institution only), temporary secondments (ac:hasSecondment; also at other institutions), and the working-time regime (ac:hasRegimePeriod). So a change of department or institute within the same institution, a secondment, or a switch between full time and definite time does not start a new position. Offices without employment (e.g. deputy director of a consortium, member of an association) are plain org:Membership with org:role."@en .
+    rdfs:comment "Continuous service of a scholar (reached through ac:hasPosition) at an institution (ac:atInstitution: the legal entity, e.g. a university, CNR, a company) with a given position type (ac:hasPositionType, e.g. associate professor, CNR researcher level III) and employment type (ac:hasEmploymentType, e.g. fixed-term), during a period (ac:startDate, ac:endDate, ac:isOngoing). A new position starts when the institution, the position type or the employment type changes, or when the service is interrupted: e.g. RTDb -> associate professor at the same university, a move to another university, the stabilisation of a fixed-term researcher. Within a position, each with its own dates: the home units (ac:hasHomeUnitMembership; units of the institution only), temporary secondments (ac:hasSecondment; also at other institutions), and the working-time regime (ac:hasRegimePeriod). So a change of department or institute within the same institution, a secondment, or a switch between full time and definite time does not start a new position. Offices without employment (e.g. director of an institute, member of the board of a consortium) are not modelled in this version."@en .
 
 ac:UnitMembership a owl:Class ;
-    rdfs:subClassOf org:Membership , ac:TimeBoundedEntity ;
+    rdfs:subClassOf ac:TimeBoundedEntity ;
     rdfs:label "unit membership"@en , "appartenenza a una struttura"@it ;
-    rdfs:comment "Attachment of a position to an organizational unit (org:organization: a department, an institute, a campus) during a period (ac:startDate, ac:endDate, ac:isOngoing), optionally at a site (ac:atSite). It is reached from the position (ac:hasHomeUnitMembership or ac:hasSecondment) and has no org:member of its own: the person is the member of the position."@en .
+    rdfs:comment "Attachment of a position to an organizational unit (ac:atUnit: a department, an institute, a campus) during a period (ac:startDate, ac:endDate, ac:isOngoing), optionally at a site (ac:atSite). It is reached from the position (ac:hasHomeUnitMembership or ac:hasSecondment) and has no link to the person of its own: the person is reached through the position."@en .
 
 ac:hasPosition a owl:ObjectProperty ;
-    rdfs:subPropertyOf org:hasMembership ;
     rdfs:label "has position"@en ;
     rdfs:comment "Links a scholar to one of their positions."@en ;
     rdfs:domain ac:Scholar ;
     rdfs:range ac:Position .
 
 ac:atInstitution a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:subPropertyOf org:organization ;
     rdfs:label "at institution"@en , "presso l'ente"@it ;
-    rdfs:comment "Links a position to the institution at which the scholar serves: the legally recognized organization (employer, or the body that confers a non-employment position such as a research grant), e.g. Università di Bologna, CNR. Not a department or an institute of CNR: these are units, reached through ac:hasHomeUnitMembership. One institution per position: a change of institution starts a new position. Subproperty of org:organization, so that ORG applications see the position as a membership of the institution (data without a reasoner should state org:organization too)."@en ;
+    rdfs:comment "Links a position to the institution at which the scholar serves: the legally recognized organization (employer, or the body that confers a non-employment position such as a research grant), e.g. Università di Bologna, CNR. Not a department or an institute of CNR: these are units, reached through ac:hasHomeUnitMembership. One institution per position: a change of institution starts a new position."@en ;
     rdfs:domain ac:Position ;
-    rdfs:range org:FormalOrganization .
+    rdfs:range ac:Institution .
 
 ac:hasPositionType a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:subPropertyOf org:role ;
     rdfs:label "has position type"@en , "ha qualifica"@it ;
-    rdfs:comment "Links a position to its position type (qualifica / inquadramento), e.g. associate professor, RTDb, CNR primo tecnologo. One position type per position: a change (e.g. promotion) starts a new position. Subproperty of org:role: the position type is the role the scholar plays in the membership."@en ;
+    rdfs:comment "Links a position to its position type (qualifica / inquadramento), e.g. associate professor, RTDb, CNR primo tecnologo. One position type per position: a change (e.g. promotion) starts a new position."@en ;
     rdfs:domain ac:Position ;
     rdfs:range ac:PositionType .
 
@@ -136,7 +121,7 @@ ac:hasUnitMembership a owl:ObjectProperty , owl:InverseFunctionalProperty ;
 ac:hasHomeUnitMembership a owl:ObjectProperty ;
     rdfs:subPropertyOf ac:hasUnitMembership ;
     rdfs:label "has home unit membership"@en , "afferenza / appartenenza"@it ;
-    rdfs:comment "Links a position to a period of membership in its home unit: the department of affiliation for university staff (afferenza), the institute of a research organization (appartenenza, e.g. a CNR institute; the site, e.g. Rome, with ac:atSite). Only units of the institution of the position (org:unitOf, possibly through several levels; checked in SHACL). A position can have several, consecutive and non-overlapping (checked in SHACL)."@en ;
+    rdfs:comment "Links a position to a period of membership in its home unit: the department of affiliation for university staff (afferenza), the institute of a research organization (appartenenza, e.g. a CNR institute; the site, e.g. Rome, with ac:atSite). Only units of the institution of the position (ac:isUnitOf, possibly through several levels; checked in SHACL). A position can have several, consecutive and non-overlapping (checked in SHACL)."@en ;
     rdfs:domain ac:Position ;
     rdfs:range ac:UnitMembership .
 
@@ -149,59 +134,26 @@ ac:hasSecondment a owl:ObjectProperty ;
 
 ac:atSite a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "at site"@en , "presso la sede"@it ;
-    rdfs:comment "Links a unit membership to the site where the scholar works in that period, e.g. the Cesena site of a department, the Catania site of a CNR institute. Dated through the unit membership (org:basedAt, by contrast, links a person to a site without dates)."@en ;
+    rdfs:comment "Links a unit membership to the site where the scholar works in that period, e.g. the Cesena site of a department, the Catania site of a CNR institute. The site is dated through the unit membership."@en ;
     rdfs:domain ac:UnitMembership ;
-    rdfs:range org:Site .
+    rdfs:range ac:Site .
+
+ac:atUnit a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "at unit"@en , "presso la struttura"@it ;
+    rdfs:comment "Links a unit membership to its organizational unit, e.g. a department of a university, an institute of CNR. For a home unit membership, a unit of the institution of the position; for a secondment, also a unit of another institution."@en ;
+    rdfs:domain ac:UnitMembership ;
+    rdfs:range ac:Organization .
 
 
 #################################################################
 #    Identifiers
 #################################################################
 
-ac:identifier a owl:DatatypeProperty ;
-    rdfs:label "identifier"@en , "identificativo"@it ;
-    rdfs:comment "An identifier of a scholar in a registry or in a data source, as a string. Abstract property: data use its subproperties (ac:orcid, ac:scopusAuthorId, ac:wosResearcherId), one per kind of identifier; querying the subproperties of ac:identifier returns all the identifiers of a scholar. A new kind of identifier is added as a new subproperty. Identifiers valid only within an organization are modelled differently: ac:hasIrisId (with the university) and ac:employeeNumber (on the position)."@en ;
-    rdfs:domain ac:Scholar ;
-    rdfs:range xsd:string .
-
-ac:orcid a owl:DatatypeProperty , owl:FunctionalProperty ;
-    rdfs:subPropertyOf ac:identifier ;
-    rdfs:label "ORCID iD"@en ;
-    rdfs:comment "ORCID iD of the scholar, in its bare form (e.g. \"0000-0001-6577-5606\", without https://orcid.org/; the format is checked in SHACL). The persistent, person-level identifier adopted at national level for researchers. One per scholar."@en ;
-    rdfs:domain ac:Scholar ;
-    rdfs:range xsd:string .
-
-ac:scopusAuthorId a owl:DatatypeProperty ;
-    rdfs:subPropertyOf ac:identifier ;
-    rdfs:label "Scopus author ID"@en ;
-    rdfs:comment "Scopus author identifier of the scholar (e.g. \"57190000000\"). It identifies a Scopus author profile, so a scholar can have several; only the ones verified as belonging to the scholar are stated here. The same values identify the author profiles of the bibliographic-records module."@en ;
-    rdfs:domain ac:Scholar ;
-    rdfs:range xsd:string .
-
-ac:wosResearcherId a owl:DatatypeProperty ;
-    rdfs:subPropertyOf ac:identifier ;
-    rdfs:label "Web of Science ResearcherID"@en ;
-    rdfs:comment "Web of Science ResearcherID of the scholar (e.g. \"A-1234-2010\")."@en ;
-    rdfs:domain ac:Scholar ;
-    rdfs:range xsd:string .
-
-ac:hasIrisId a owl:ObjectProperty ;
-    rdfs:label "has IRIS ID"@en , "ha ID IRIS"@it ;
-    rdfs:comment "Links a scholar to the identifier of their profile in the IRIS research information system of a university. Each university has its own IRIS installation, which assigns its own IDs: a scholar who has worked at several universities has several IRIS IDs, all still valid, and an ID is meaningful only together with its university (ac:assignedBy)."@en ;
-    rdfs:domain ac:Scholar ;
-    rdfs:range ac:InstitutionalIdentifier .
-
-ac:InstitutionalIdentifier a owl:Class ;
-    rdfs:label "institutional identifier"@en , "identificativo istituzionale"@it ;
-    rdfs:comment "An identifier assigned to a person by an organization and valid only within it, e.g. the ID of a profile in the IRIS system of a university. Its value is the skos:notation, the organization that assigned it is given by ac:assignedBy."@en ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty skos:notation ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ,
-        [ a owl:Restriction ; owl:onProperty ac:assignedBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass org:FormalOrganization ] .
-
-ac:assignedBy a owl:ObjectProperty , owl:FunctionalProperty ;
-    rdfs:label "assigned by"@en , "assegnato da"@it ;
-    rdfs:comment "Links an institutional identifier to the organization that assigned it, e.g. the university whose IRIS system the ID belongs to."@en ;
-    rdfs:domain ac:InstitutionalIdentifier ;
-    rdfs:range org:FormalOrganization .
+# Identifiers of scholars (ORCID iD, Scopus author ID, Web of Science ResearcherID, IRIS ID, ...)
+# are given with fid:hasIdentifier, defined in the shared identifiers module
+# (https://w3id.org/fossr/onto/identifiers), e.g.:
+#   ex:scholar-1 fid:hasIdentifier <https://w3id.org/fossr/data/identifier/orcid/0000-0001-6577-5606> .
+# The employee number is stated on the position, because it is meaningful only together with the institution.
 
 ac:employeeNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "employee number"@en , "matricola"@it ;
@@ -216,7 +168,7 @@ ac:employeeNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
 
 ac:CoAuthorshipRelation a owl:Class ;
     rdfs:label "co-authorship relation"@en , "relazione di coautorialità"@it ;
-    rdfs:comment "The co-authorship between two scholars: one per pair of scholars (ac:concerns, exactly two), with the documents they wrote together (ac:inPublication) and their number (ac:numPapers). Curated data: it can be derived from ac:wrote (two scholars who wrote the same document) and makes co-authorship networks easy to query. The source records are reached through the documents (rec:describes in the bibliographic-records module)."@en ;
+    rdfs:comment "The co-authorship between two scholars: one per pair of scholars (ac:concerns, exactly two), with the documents they wrote together (ac:inPublication) and their number (ac:numPapers). Not materialised by default when the knowledge graph is generated: it is derived on demand from ac:wrote (two scholars who wrote the same document), e.g. with a SPARQL CONSTRUCT query, when co-authorship networks are needed. The source records are reached through the documents (rec:describes in the bibliographic-records module)."@en ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ac:concerns ; owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass ac:Scholar ] .
 
 ac:concerns a owl:ObjectProperty ;
@@ -239,20 +191,72 @@ ac:numPapers a owl:DatatypeProperty , owl:FunctionalProperty ;
 
 
 #################################################################
-#    Organization types
+#    Organizations, units, sites and their types
 #################################################################
 
+ac:Organization a owl:Class ;
+    rdfs:label "organization"@en , "organizzazione"@it ;
+    rdfs:comment "An organization in which scholars work, or one of its parts: an institution (ac:Institution) or an organizational unit (ac:OrganizationalUnit). Organizations can be nested (ac:hasSubOrganization, ac:hasUnit) and are typed with ac:hasOrganizationType."@en .
+
+ac:Institution a owl:Class ;
+    rdfs:subClassOf ac:Organization ;
+    rdfs:label "institution"@en , "ente"@it ;
+    rdfs:comment "A legally recognized organization at which a scholar holds a position (ac:atInstitution): the employer, or the body that confers a non-employment position such as a research grant, e.g. Università di Bologna, CNR, a company. Its departments, institutes and other parts are organizational units."@en .
+
+ac:OrganizationalUnit a owl:Class ;
+    rdfs:subClassOf ac:Organization ;
+    rdfs:label "organizational unit"@en , "struttura"@it ;
+    rdfs:comment "A part of an institution that is not legally independent, e.g. a department of a university, an institute of CNR, a campus. Linked to its institution with ac:isUnitOf, possibly through several levels."@en .
+
+ac:Site a owl:Class ;
+    rdfs:label "site"@en , "sede"@it ;
+    rdfs:comment "A place where an organization or a unit has an office, e.g. the Cesena site of a department, the Bologna site of a CNR institute. Scholars are placed at a site through their unit memberships (ac:atSite)."@en .
+
+ac:hasSubOrganization a owl:ObjectProperty ;
+    rdfs:label "has sub-organization"@en , "ha sotto-organizzazione"@it ;
+    rdfs:comment "Links an organization to an organization that is directly part of it, e.g. a university to a school or a department, CNR to one of its institutes."@en ;
+    owl:inverseOf ac:isSubOrganizationOf ;
+    rdfs:domain ac:Organization ;
+    rdfs:range ac:Organization .
+
+ac:isSubOrganizationOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf ac:isTransitiveSubOrganizationOf ;
+    rdfs:label "is sub-organization of"@en , "è sotto-organizzazione di"@it ;
+    rdfs:comment "Inverse of ac:hasSubOrganization: links an organization to the organization it is directly part of."@en ;
+    rdfs:domain ac:Organization ;
+    rdfs:range ac:Organization .
+
+ac:isTransitiveSubOrganizationOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "is transitively sub-organization of"@en , "è parte di"@it ;
+    rdfs:comment "Links an organization to an organization it is part of, directly or through several levels, e.g. a section of an institute to CNR. Transitive closure of ac:isSubOrganizationOf, inferred by a reasoner or materialised at import time."@en ;
+    rdfs:domain ac:Organization ;
+    rdfs:range ac:Organization .
+
+ac:hasUnit a owl:ObjectProperty ;
+    rdfs:subPropertyOf ac:hasSubOrganization ;
+    rdfs:label "has unit"@en , "ha struttura"@it ;
+    rdfs:comment "Links an organization to one of its organizational units, e.g. a university to a department, CNR to an institute."@en ;
+    owl:inverseOf ac:isUnitOf ;
+    rdfs:domain ac:Organization ;
+    rdfs:range ac:OrganizationalUnit .
+
+ac:isUnitOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf ac:isSubOrganizationOf ;
+    rdfs:label "is unit of"@en , "è struttura di"@it ;
+    rdfs:comment "Inverse of ac:hasUnit: links an organizational unit to the organization it belongs to."@en ;
+    rdfs:domain ac:OrganizationalUnit ;
+    rdfs:range ac:Organization .
+
 ac:hasOrganizationType a owl:ObjectProperty ;
-    rdfs:subPropertyOf org:classification ;
     rdfs:label "has organization type"@en , "ha tipo di organizzazione"@it ;
-    rdfs:comment "Links an organization or an organizational unit to its type, e.g. university, research organization, department, institute. Not functional: an organization can have types from several vocabularies, e.g. orgtype:university and uni-type-it:stateUniversity. Subproperty of org:classification, as ac:hasPositionType is of org:role: ORG applications see the type as a classification of the organization, while org:classification remains available for other classifications (e.g. economic sector, legal form). Data without a reasoner should state org:classification too."@en ;
-    rdfs:domain org:Organization ;
+    rdfs:comment "Links an organization or an organizational unit to its type, e.g. university, research organization, department, institute. Not functional: an organization can have types from several vocabularies, e.g. orgtype:university and uni-type-it:stateUniversity."@en ;
+    rdfs:domain ac:Organization ;
     rdfs:range ac:OrganizationType .
 
 ac:OrganizationType a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "organization type"@en , "tipo di organizzazione"@it ;
-    rdfs:comment "Type of an organization or of an organizational unit (e.g. university, research organization, department, institute), as a SKOS concept of a controlled vocabulary (vocab:organization-types, vocab:it-university-types). Organizations are linked to their types with ac:hasOrganizationType (subproperty of org:classification). Distinct from rec:OrganizationType, which classifies the organization profiles of the data sources."@en .
+    rdfs:comment "Type of an organization or of an organizational unit (e.g. university, research organization, department, institute), as a SKOS concept of a controlled vocabulary (vocab:organization-types, vocab:it-university-types). Organizations are linked to their types with ac:hasOrganizationType. Distinct from rec:OrganizationType, which classifies the organization profiles of the data sources."@en .
 
 
 #################################################################
@@ -260,10 +264,10 @@ ac:OrganizationType a owl:Class ;
 #################################################################
 
 ac:PositionType a owl:Class ;
-    rdfs:subClassOf org:Role , skos:Concept ;
+    rdfs:subClassOf skos:Concept ;
     rdfs:label "position type"@en , "qualifica"@it ;
     skos:altLabel "inquadramento"@it , "rank"@en , "job title"@en ;
-    rdfs:comment "The qualifica with which a person holds a position at an institution, e.g. professore associato, ricercatore a tempo determinato di tipo B, primo tecnologo. Instances are SKOS concepts of controlled vocabularies (one for Italian universities, one for Italian public research organizations): a concept can denote a single qualifica or a group of qualifiche (e.g. professori). It does not include the employment type (ac:EmploymentType), the working-time regime (ac:Regime), nor offices such as director (other org:Role)."@en .
+    rdfs:comment "The qualifica with which a person holds a position at an institution, e.g. professore associato, ricercatore a tempo determinato di tipo B, primo tecnologo. Instances are SKOS concepts of controlled vocabularies (one for Italian universities, one for Italian public research organizations): a concept can denote a single qualifica or a group of qualifiche (e.g. professori). It does not include the employment type (ac:EmploymentType), the working-time regime (ac:Regime), nor offices such as director."@en .
 
 ac:EmploymentType a owl:Class ;
     rdfs:subClassOf skos:Concept ;
@@ -282,12 +286,12 @@ ac:RegimePeriod a owl:Class ;
 
 
 #################################################################
-#    Periods of memberships (positions, unit memberships, offices) and of regimes
+#    Periods of positions, unit memberships and regimes
 #################################################################
 
 ac:TimeBoundedEntity a owl:Class ;
     rdfs:label "time-bounded entity"@en , "entità con periodo"@it ;
-    rdfs:comment "Something that holds over a period of time, described with ac:startDate, ac:endDate and ac:isOngoing, even when the dates are unknown. Asserted superclass of ac:Position, ac:UnitMembership and ac:RegimePeriod; other memberships with dates (e.g. offices, plain org:Membership) are classified as time-bounded entities through the domain of the period properties."@en .
+    rdfs:comment "Something that holds over a period of time, described with ac:startDate, ac:endDate and ac:isOngoing, even when the dates are unknown. Asserted superclass of ac:Position, ac:UnitMembership and ac:RegimePeriod; anything else described with these properties is classified as a time-bounded entity through their domain."@en .
 
 ac:startDate a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "start date"@en , "data di inizio"@it ;

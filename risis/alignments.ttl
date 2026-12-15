@@ -1,0 +1,132 @@
+@prefix agent: <https://w3id.org/fossr/data/agent/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ac: <https://w3id.org/fossr/onto/academic-career/> .
+@prefix rec: <https://w3id.org/fossr/onto/bibliographic-records/> .
+@prefix doc: <https://w3id.org/fossr/onto/documents/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fossr/onto/alignments> a owl:Ontology ;
+    rdfs:label "FOSSR ontology alignments"@en ;
+    rdfs:comment "Alignments of the FOSSR modules (academic-career, bibliographic-records, documents, identifiers) to external ontologies: the W3C Organization Ontology (ORG), FOAF and DOLCE+DnS Ultralite (DUL). The modules use their own terms and do not depend on these ontologies; this file links them, so that applications based on the external ontologies can read FOSSR data (e.g. a position is an org:Membership). It contains only subclass and subproperty axioms from FOSSR terms to external terms: FOSSR data are readable as data of the external ontologies, not the other way round. External terms are declared, not imported. Sections: one per module."@en ;
+    dct:creator <https://orcid.org/0000-0001-6577-5606> ;
+    dct:publisher agent:fossr , agent:istc-cnr ;
+    owl:versionInfo "0.3 (2026-12-15)" ;
+    owl:imports <https://w3id.org/fossr/onto/academic-career> ,
+                <https://w3id.org/fossr/onto/bibliographic-records> ,
+                <https://w3id.org/fossr/onto/documents> ,
+                <https://w3id.org/fossr/onto/identifiers> .
+
+
+#################################################################
+#    External terms (declarations only)
+#################################################################
+
+# W3C Organization Ontology (ORG), http://www.w3.org/ns/org#
+org:Organization a owl:Class .
+org:FormalOrganization a owl:Class .
+org:OrganizationalUnit a owl:Class .
+org:Site a owl:Class .
+org:Membership a owl:Class .
+org:Role a owl:Class .
+org:hasMembership a owl:ObjectProperty .
+org:organization a owl:ObjectProperty .
+org:role a owl:ObjectProperty .
+org:classification a owl:ObjectProperty .
+org:hasSubOrganization a owl:ObjectProperty .
+org:subOrganizationOf a owl:ObjectProperty .
+org:transitiveSubOrganizationOf a owl:ObjectProperty .
+org:hasUnit a owl:ObjectProperty .
+org:unitOf a owl:ObjectProperty .
+
+# FOAF, http://xmlns.com/foaf/0.1/
+foaf:Person a owl:Class .
+foaf:givenName a owl:DatatypeProperty .
+foaf:familyName a owl:DatatypeProperty .
+
+# DOLCE+DnS Ultralite (DUL)
+dul:InformationObject a owl:Class .
+dul:isAbout a owl:ObjectProperty .
+dul:isReferenceOf a owl:ObjectProperty .
+
+
+#################################################################
+#    academic-career module (ac:)
+#################################################################
+
+# --- Scholars (FOAF) ---
+
+ac:Scholar rdfs:subClassOf foaf:Person .
+ac:firstName rdfs:subPropertyOf foaf:givenName .
+ac:lastName rdfs:subPropertyOf foaf:familyName .
+
+# --- Positions and unit memberships as ORG memberships ---
+# In ORG a membership (org:Membership) links a person (org:member), an organization
+# (org:organization) and a role (org:role). A position is a membership of the scholar
+# in the institution, with the position type as role. ORG states org:hasMembership as the
+# inverse of org:member, so the scholar of a position is inferred as its org:member.
+
+ac:Position rdfs:subClassOf org:Membership .
+ac:hasPosition rdfs:subPropertyOf org:hasMembership .
+ac:atInstitution rdfs:subPropertyOf org:organization .
+ac:hasPositionType rdfs:subPropertyOf org:role .
+ac:PositionType rdfs:subClassOf org:Role .
+
+# A unit membership is read as a membership in the unit. Unlike an ORG membership, it has
+# no person of its own: the person is reached through the position it belongs to.
+
+ac:UnitMembership rdfs:subClassOf org:Membership .
+ac:atUnit rdfs:subPropertyOf org:organization .
+
+# --- Organizations, units and sites ---
+
+ac:Organization rdfs:subClassOf org:Organization .
+ac:Institution rdfs:subClassOf org:FormalOrganization .
+ac:OrganizationalUnit rdfs:subClassOf org:OrganizationalUnit .
+ac:Site rdfs:subClassOf org:Site .
+
+ac:hasSubOrganization rdfs:subPropertyOf org:hasSubOrganization .
+ac:isSubOrganizationOf rdfs:subPropertyOf org:subOrganizationOf .
+ac:isTransitiveSubOrganizationOf rdfs:subPropertyOf org:transitiveSubOrganizationOf .
+ac:hasUnit rdfs:subPropertyOf org:hasUnit .
+ac:isUnitOf rdfs:subPropertyOf org:unitOf .
+
+# Organization types are an ORG classification of the organization; org:classification
+# remains available for other classifications (e.g. economic sector, legal form).
+
+ac:hasOrganizationType rdfs:subPropertyOf org:classification .
+
+# ac:atSite has no ORG counterpart: org:basedAt links a person to a site without dates,
+# while ac:atSite places the scholar at a site for the period of a unit membership.
+
+
+#################################################################
+#    bibliographic-records module (rec:)
+#################################################################
+
+# Records are information objects that are about real-world entities.
+
+rec:Record rdfs:subClassOf dul:InformationObject .
+rec:describes rdfs:subPropertyOf dul:isAbout .
+rec:isDescribedBy rdfs:subPropertyOf dul:isReferenceOf .
+
+
+#################################################################
+#    documents module (doc:)
+#################################################################
+
+doc:Document rdfs:subClassOf dul:InformationObject .
+
+
+#################################################################
+#    identifiers module (fid:)
+#################################################################
+
+# No alignments yet. The identifier pattern of OntoPiA (CLV:Identifier, with l0:identifier,
+# CLV:identifierType and CLV:issuedBy) is a candidate for fid:Identifier; CLV:hasIdentifier is
+# not, because its domain is CLV:SpatialObject.

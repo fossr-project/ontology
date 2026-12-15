@@ -12,10 +12,10 @@
 
 <https://w3id.org/fossr/vocab/academics-organizations> a owl:Ontology ;
     rdfs:label "FOSSR controlled vocabularies: organizations"@en ;
-    dc:description "SKOS vocabularies of the FOSSR academic-career module for organizations: the FOSSR organization types (vocab:organization-types: organizations such as universities, research organizations, companies, and their units such as departments and institutes) and the Italian university types of the MUR Cercauniversità service (vocab:it-university-types), mapped to orgtype:university with skos:broadMatch. Organizations are linked to these concepts with ac:hasOrganizationType (subproperty of org:classification). Mappings to VIVO classes use skos:closeMatch; ROR organization types, which have no IRIs, are given in skos:note. Provenance convention: each concept scheme (the classification) has as dct:creator the agent that conceived it (e.g. the MUR, through its decrees) and as dct:source the document it comes from; this file (its formalization in SKOS) has as dct:creator its author and as dct:publisher FOSSR and ISTC-CNR. Agents are described in https://w3id.org/fossr/data/agents."@en ;
+    dc:description "SKOS vocabularies of the FOSSR academic-career module for organizations: the FOSSR organization types (vocab:organization-types: organizations such as universities, research organizations, companies, and their units such as departments and institutes) and the Italian university types of the MUR Cercauniversità service (vocab:it-university-types), mapped to orgtype:university with skos:broadMatch. Organizations are linked to these concepts with ac:hasOrganizationType. Mappings to VIVO classes use skos:closeMatch; ROR organization types, which have no IRIs, are given in skos:note. Provenance convention: each concept scheme (the classification) has as dct:creator the agent that conceived it (e.g. the MUR, through its decrees) and as dct:source the document it comes from; this file (its formalization in SKOS) has as dct:creator its author and as dct:publisher FOSSR and ISTC-CNR. Agents are described in https://w3id.org/fossr/data/agents."@en ;
     dct:creator <https://orcid.org/0000-0001-6577-5606> ;
     dct:publisher agent:fossr , agent:istc-cnr ;
-    owl:versionInfo "0.4 (2026-11-20)" .
+    owl:versionInfo "0.5 (2026-12-15)" .
 
 
 #################################################################
@@ -25,7 +25,7 @@
 vocab:organization-types a skos:ConceptScheme ;
     skos:prefLabel "Tipi di organizzazione"@it , "Organization types"@en ;
     dct:creator <https://orcid.org/0000-0001-6577-5606> ;
-    dc:description "Types of organizations (e.g. university, research organization, company) and of their units (e.g. department, institute, laboratory), used with ac:hasOrganizationType (subproperty of org:classification). Organizations are usually org:FormalOrganization, units org:OrganizationalUnit."@en ;
+    dc:description "Types of organizations (e.g. university, research organization, company) and of their units (e.g. department, institute, laboratory), used with ac:hasOrganizationType. Organizations are usually ac:Institution, units ac:OrganizationalUnit."@en ;
     skos:hasTopConcept orgtype:university ,
         orgtype:researchOrganization ,
         orgtype:company ,

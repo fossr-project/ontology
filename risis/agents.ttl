@@ -7,10 +7,10 @@
 
 <https://w3id.org/fossr/data/agents> a owl:Ontology ;
     rdfs:label "FOSSR agents"@en ;
-    dc:description "Persons and organizations cited in the provenance of the FOSSR ontology modules and vocabularies (dct:creator, dct:contributor, dct:publisher). Each agent is defined only here; the other files refer to it by its IRI."@en ;
+    dc:description "Persons and organizations cited in the provenance of the FOSSR ontology modules and vocabularies (dct:creator, dct:contributor, dct:publisher), including the organizations that assign identifiers. Each agent is defined only here; the other files refer to it by its IRI."@en ;
     dct:creator <https://orcid.org/0000-0001-6577-5606> ;
     dct:publisher agent:fossr , agent:istc-cnr ;
-    owl:versionInfo "0.1 (2026-11-20)" .
+    owl:versionInfo "0.2 (2026-12-15)" .
 
 foaf:Person a owl:Class .
 foaf:Organization a owl:Class .
@@ -59,3 +59,33 @@ agent:elsevier a foaf:Organization ;
     rdfs:label "Elsevier"@en ;
     dc:description "Publisher of the Scopus database and author of the Scopus document type and source type classifications."@en ;
     foaf:homepage <https://www.elsevier.com> .
+
+agent:orcid a foaf:Organization ;
+    foaf:name "ORCID" ;
+    rdfs:label "ORCID"@en ;
+    dc:description "Non-profit organization that assigns ORCID iDs, persistent identifiers of researchers."@en ;
+    foaf:homepage <https://orcid.org> .
+
+agent:clarivate a foaf:Organization ;
+    foaf:name "Clarivate" ;
+    rdfs:label "Clarivate"@en ;
+    dc:description "Publisher of the Web of Science database, which assigns the Web of Science ResearcherIDs."@en ;
+    foaf:homepage <https://clarivate.com> .
+
+agent:doi-foundation a foaf:Organization ;
+    foaf:name "DOI Foundation" ;
+    rdfs:label "DOI Foundation"@en ;
+    dc:description "Organization that manages the DOI system (Digital Object Identifiers)."@en ;
+    foaf:homepage <https://www.doi.org> .
+
+agent:issn-ic a foaf:Organization ;
+    foaf:name "ISSN International Centre" ;
+    rdfs:label "ISSN International Centre"@en ;
+    dc:description "International centre of the ISSN Network, which manages the International Standard Serial Numbers."@en ;
+    foaf:homepage <https://www.issn.org> .
+
+agent:isbn-agency a foaf:Organization ;
+    foaf:name "International ISBN Agency" ;
+    rdfs:label "International ISBN Agency"@en ;
+    dc:description "Agency that coordinates the International Standard Book Numbers."@en ;
+    foaf:homepage <https://www.isbn-international.org> .

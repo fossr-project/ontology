@@ -3,8 +3,7 @@
 @prefix rec: <https://w3id.org/fossr/onto/bibliographic-records/> .
 @prefix ac: <https://w3id.org/fossr/onto/academic-career/> .
 @prefix doc: <https://w3id.org/fossr/onto/documents/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix fid: <https://w3id.org/fossr/onto/identifiers/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix prism: <http://prismstandard.org/namespaces/basic/2.0/> .
@@ -17,10 +16,10 @@
 
 <https://w3id.org/fossr/onto/bibliographic-records> a owl:Ontology ;
     rdfs:label "FOSSR Bibliographic records module"@en ;
-    rdfs:comment "Record-level module: records of publications, author profiles, organization profiles and venues as described by bibliographic data sources (e.g. Scopus, Web of Science). Every record states what its source says; records are linked to real-world entities (documents, scholars) through rec:describes. Controlled vocabularies (document types, source types) are in a separate file (bibliographic-records-vocabularies.ttl)."@en ;
+    rdfs:comment "Record-level module: records of publications, author profiles, organization profiles and venues as described by bibliographic data sources (e.g. Scopus, Web of Science). Every record states what its source says; records are linked to real-world entities (documents, scholars, organizations) through rec:describes and its inverse rec:isDescribedBy. Controlled vocabularies (document types, source types) are in a separate file (bibliographic-records-vocabularies.ttl); the alignments to DOLCE are in alignments.ttl."@en ;
     dct:creator <https://orcid.org/0000-0001-6577-5606> ;
     dct:publisher agent:fossr , agent:istc-cnr ;
-    owl:versionInfo "0.8 (2026-11-20), generated from bibliographic-records.graphml (formerly the publications module, prefix pub:)" ;
+    owl:versionInfo "0.12 (2026-12-15), generated from bibliographic-records.graphml (formerly the publications module, prefix pub:)" ;
     owl:imports <https://w3id.org/fossr/vocab/bibliographic-records> .
 
 
@@ -28,13 +27,13 @@
 #    External terms (declarations only; no axioms on terms owned by other vocabularies)
 #################################################################
 
-dul:InformationObject a owl:Class .
 doc:Document a owl:Class .
 ac:Scholar a owl:Class .
-org:Organization a owl:Class .
+ac:Organization a owl:Class .
+fid:Identifier a owl:Class .
+fid:hasIdentifier a owl:ObjectProperty .
 skos:Concept a owl:Class .
 skos:ConceptScheme a owl:Class .
-dul:isAbout a owl:ObjectProperty .
 skos:inScheme a owl:ObjectProperty .
 dc:title a owl:DatatypeProperty .
 dc:creator a owl:DatatypeProperty .
@@ -45,7 +44,6 @@ prism:coverDisplayDate a owl:DatatypeProperty .
 prism:keyword a owl:DatatypeProperty .
 prism:volume a owl:DatatypeProperty .
 prism:issueIdentifier a owl:DatatypeProperty .
-skos:notation a owl:DatatypeProperty .
 skos:prefLabel a owl:AnnotationProperty .
 
 
@@ -56,8 +54,7 @@ skos:prefLabel a owl:AnnotationProperty .
 rec:Record a owl:Class ;
     rdfs:label "Record"@en ;
     rdfs:comment "A record describing an entity (a publication, an author, an organization, a venue) as stated by a specific data source, e.g. a Scopus or Web of Science record. Records of different sources describing the same real-world entity are linked by rec:hasAlias."@en ;
-    rdfs:subClassOf dul:InformationObject ,
-        [ a owl:Restriction ; owl:onProperty rec:extractedFrom ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass rec:Datasource ] .
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty rec:extractedFrom ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass rec:Datasource ] .
 
 rec:PublicationRecord a owl:Class ;
     rdfs:label "Publication record"@en ;
@@ -152,20 +149,13 @@ rec:ReferenceItem a owl:Class ;
 
 
 #################################################################
-#    Classes: names, identifiers, sources, classifications
+#    Classes: names, sources, classifications
 #################################################################
 
 rec:AuthorName a owl:Class ;
     rdfs:label "Author name"@en ;
     rdfs:comment "The name of an author, as stated in a publication record or in an author profile."@en ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty rec:surname ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] .
-
-rec:Identifier a owl:Class ;
-    rdfs:label "Identifier"@en ;
-    rdfs:comment "An identifier (e.g. a DOI, a Scopus ID, an EID, an ISSN, an ISBN, an ORCID, a Scopus affiliation ID), modelled as a concept of the identifier scheme it belongs to; its value is the skos:notation. Identifier nodes are shared by all records stating the same identifier."@en ;
-    rdfs:subClassOf skos:Concept ,
-        [ a owl:Restriction ; owl:onProperty skos:inScheme ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass skos:ConceptScheme ] ,
-        [ a owl:Restriction ; owl:onProperty skos:notation ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] .
 
 rec:Datasource a owl:Class ;
     rdfs:label "Data source"@en ;
@@ -196,7 +186,7 @@ rec:OrganizationType a owl:Class ;
 
 [] a owl:AllDisjointClasses ; owl:members ( rec:Record rec:List rec:ListItem rec:AuthorName rec:Datasource skos:Concept ) .
 [] a owl:AllDisjointClasses ; owl:members ( rec:PublicationRecord rec:AuthorProfile rec:OrganizationProfile rec:Venue rec:VenueIssue ) .
-[] a owl:AllDisjointClasses ; owl:members ( rec:Identifier rec:PublicationType rec:VenueType rec:OrganizationType ) .
+[] a owl:AllDisjointClasses ; owl:members ( fid:Identifier rec:PublicationType rec:VenueType rec:OrganizationType ) .
 rec:AuthorList owl:disjointWith rec:ReferenceList .
 rec:AuthorItem owl:disjointWith rec:ReferenceItem .
 
@@ -207,9 +197,14 @@ rec:AuthorItem owl:disjointWith rec:ReferenceItem .
 
 rec:describes a owl:ObjectProperty ;
     rdfs:label "describes"@en ;
-    rdfs:comment "Links a source record to the real-world entity it describes (e.g. a publication record to a doc:Document, an author profile to an ac:Scholar)."@en ;
-    rdfs:subPropertyOf dul:isAbout ;
+    rdfs:comment "Links a source record to the real-world entity it describes: a publication record to a document (rec:isPublicationRecordOf), an author profile to a scholar (rec:isAuthorProfileOf), an organization profile to an organization (rec:isOrganizationProfileOf). General property: its subproperties should be used whenever they apply; querying this property returns all of them. The range is not declared: any real-world entity."@en ;
     rdfs:domain rec:Record .
+
+rec:isDescribedBy a owl:ObjectProperty ;
+    rdfs:label "is described by"@en ;
+    rdfs:comment "Inverse of rec:describes: links a real-world entity to a source record that describes it, e.g. a document to its publication records (rec:hasPublicationRecord), a scholar to their author profiles (rec:hasAuthorProfile), an organization to its organization profiles (rec:hasOrganizationProfile). Querying this property returns all the records of an entity, from all the sources."@en ;
+    owl:inverseOf rec:describes ;
+    rdfs:range rec:Record .
 
 rec:extractedFrom a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "extracted from"@en ;
@@ -224,10 +219,11 @@ rec:hasAlias a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty
     rdfs:range rec:Record .
 
 rec:hasIdentifier a owl:ObjectProperty ;
+    rdfs:subPropertyOf fid:hasIdentifier ;
     rdfs:label "has identifier"@en ;
-    rdfs:comment "Links a record to an identifier stated by its source (e.g. DOI, Scopus ID, EID, ISSN, ISBN, ORCID)."@en ;
+    rdfs:comment "Links a record to an identifier as stated by its source (e.g. DOI, Scopus ID, EID, ISSN, ISBN, ORCID iD, Scopus author ID). Subproperty of fid:hasIdentifier (identifiers module), with the same identifier nodes: the identifiers stated by the sources are kept distinct from the verified identifiers of the real-world entities (e.g. a scholar's ORCID iD, stated with fid:hasIdentifier)."@en ;
     rdfs:domain rec:Record ;
-    rdfs:range rec:Identifier .
+    rdfs:range fid:Identifier .
 
 
 #################################################################
@@ -279,11 +275,40 @@ rec:hasAttributedAuthor a owl:ObjectProperty ;
     rdfs:range ac:Scholar ;
     owl:propertyChainAxiom ( rec:hasAuthorList rec:contains rec:hasItemContent rec:isAuthorProfileOf ) .
 
-rec:hasPublicationRecord a owl:ObjectProperty ;
-    rdfs:label "has publication record"@en ;
-    rdfs:comment "Links a scholar to a publication record whose author list includes one of the scholar's author profiles (e.g. 'which Scopus records list scholar X as an author?')."@en ;
+rec:hasAttributedRecord a owl:ObjectProperty ;
+    rdfs:label "has attributed record"@en ;
+    rdfs:comment "Links a scholar to a publication record whose author list includes one of the scholar's author profiles (e.g. 'which Scopus records list scholar X as an author?'). An attribution of authorship by the source, not a description of the scholar: not a subproperty of rec:isDescribedBy (the records that describe a scholar are their author profiles, rec:hasAuthorProfile)."@en ;
     owl:inverseOf rec:hasAttributedAuthor ;
     rdfs:domain ac:Scholar ;
+    rdfs:range rec:PublicationRecord .
+
+rec:isPublicationRecordOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf rec:describes ;
+    rdfs:label "is publication record of"@en ;
+    rdfs:comment "Links a publication record to the real-world document it describes. Publication records of different sources describing the same document (rec:hasAlias) are all linked to it."@en ;
+    rdfs:domain rec:PublicationRecord ;
+    rdfs:range doc:Document .
+
+rec:hasPublicationRecord a owl:ObjectProperty ;
+    rdfs:subPropertyOf rec:isDescribedBy ;
+    rdfs:label "has publication record"@en ;
+    rdfs:comment "Inverse of rec:isPublicationRecordOf: links a document to one of the publication records describing it in a data source, e.g. its Scopus record."@en ;
+    owl:inverseOf rec:isPublicationRecordOf ;
+    rdfs:domain doc:Document ;
+    rdfs:range rec:PublicationRecord .
+
+rec:isAuthoredByProfile a owl:ObjectProperty ;
+    rdfs:label "is authored by profile"@en ;
+    rdfs:comment "Links a publication record to an author profile that appears in its author list, with a single triple instead of the path through the list (rec:hasAuthorList, rec:contains, rec:hasItemContent). The order and the names and affiliations stated in the record remain on the author items. Derived via a property chain; should be materialised at import time when no reasoner is used."@en ;
+    rdfs:domain rec:PublicationRecord ;
+    rdfs:range rec:AuthorProfile ;
+    owl:propertyChainAxiom ( rec:hasAuthorList rec:contains rec:hasItemContent ) .
+
+rec:hasAuthoredRecord a owl:ObjectProperty ;
+    rdfs:label "has authored record"@en ;
+    rdfs:comment "Inverse of rec:isAuthoredByProfile: links an author profile to a publication record in whose author list it appears (e.g. 'which records of the source list this Scopus author ID?')."@en ;
+    owl:inverseOf rec:isAuthoredByProfile ;
+    rdfs:domain rec:AuthorProfile ;
     rdfs:range rec:PublicationRecord .
 
 
@@ -368,6 +393,7 @@ rec:isAuthorProfileOf a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:range ac:Scholar .
 
 rec:hasAuthorProfile a owl:ObjectProperty ;
+    rdfs:subPropertyOf rec:isDescribedBy ;
     rdfs:label "has author profile"@en ;
     rdfs:comment "Links a scholar to one of the author profiles describing them in a data source."@en ;
     owl:inverseOf rec:isAuthorProfileOf ;
@@ -397,13 +423,14 @@ rec:isOrganizationProfileOf a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:comment "Links an organization profile to the real-world organization it describes: an institution (e.g. a university, CNR) or one of its units (e.g. a department, a CNR institute)."@en ;
     rdfs:subPropertyOf rec:describes ;
     rdfs:domain rec:OrganizationProfile ;
-    rdfs:range org:Organization .
+    rdfs:range ac:Organization .
 
 rec:hasOrganizationProfile a owl:ObjectProperty ;
+    rdfs:subPropertyOf rec:isDescribedBy ;
     rdfs:label "has organization profile"@en ;
     rdfs:comment "Links an organization (an institution or one of its units) to one of the organization profiles describing it in a data source, e.g. a Scopus affiliation profile. An organization may have several profiles, also in the same source."@en ;
     owl:inverseOf rec:isOrganizationProfileOf ;
-    rdfs:domain org:Organization ;
+    rdfs:domain ac:Organization ;
     rdfs:range rec:OrganizationProfile .
 
 rec:hasOrganizationType a owl:ObjectProperty, owl:FunctionalProperty ;
@@ -449,7 +476,7 @@ rec:hasVenueType a owl:ObjectProperty, owl:FunctionalProperty ;
 
 ac:wrote a owl:ObjectProperty ;
     rdfs:label "wrote"@en ;
-    rdfs:comment "Entity-level authorship: links a scholar to a document (doc:Document) they wrote. Its domain and range are defined in the academic-career module; source records are linked to scholars through rec:hasPublicationRecord instead."@en .
+    rdfs:comment "Entity-level authorship: links a scholar to a document (doc:Document) they wrote. Its domain and range are defined in the academic-career module; source records are linked to scholars through rec:hasAttributedRecord instead."@en .
 
 ac:isWrittenBy a owl:ObjectProperty ;
     rdfs:label "is written by"@en ;

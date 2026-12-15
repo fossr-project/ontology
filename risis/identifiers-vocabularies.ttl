@@ -1,0 +1,96 @@
+@prefix agent: <https://w3id.org/fossr/data/agent/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix idscheme: <https://w3id.org/fossr/vocab/identifier-schemes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/fossr/vocab/identifier-schemes> a owl:Ontology ;
+    rdfs:label "FOSSR controlled vocabularies: identifier schemes"@en ;
+    dc:description "Identifier schemes used by the FOSSR identifiers module (https://w3id.org/fossr/onto/identifiers): each scheme is a skos:ConceptScheme, and each identifier (a fid:Identifier node in the data) is a concept of its scheme (skos:inScheme) with its value as skos:notation. The identifiers themselves are data, not part of this vocabulary. A new kind of identifier is added as a new scheme, without changing the modules. Imported by the identifiers module; this file does not import the module, to avoid circular imports. Provenance convention: each scheme has as dct:creator the agent that defines and assigns its identifiers; this file (its formalization in SKOS) has as dct:creator its author and as dct:publisher FOSSR and ISTC-CNR. Agents are described in https://w3id.org/fossr/data/agents."@en ;
+    dct:creator <https://orcid.org/0000-0001-6577-5606> ;
+    dct:publisher agent:fossr , agent:istc-cnr ;
+    owl:versionInfo "0.1 (2026-12-15)" .
+
+skos:ConceptScheme a owl:Class .
+
+
+#################################################################
+#    Identifiers of persons
+#################################################################
+
+idscheme:orcid a skos:ConceptScheme ;
+    skos:prefLabel "ORCID iD"@en ;
+    skos:definition "Persistent identifier of a researcher assigned by ORCID. Used for scholars and for the author profiles of the data sources. Value in bare form, without https://orcid.org/."@en ;
+    skos:example "0000-0001-6577-5606" ;
+    dct:creator agent:orcid ;
+    rdfs:seeAlso <https://orcid.org> .
+
+idscheme:scopus-author-id a skos:ConceptScheme ;
+    skos:prefLabel "Scopus author ID"@en ;
+    skos:definition "Identifier of a Scopus author profile. A scholar can have several; only those verified as belonging to the scholar are linked to the scholar. Used for scholars and for author profiles."@en ;
+    skos:example "57190000000" ;
+    dct:creator agent:elsevier .
+
+idscheme:wos-researcher-id a skos:ConceptScheme ;
+    skos:prefLabel "Web of Science ResearcherID"@en ;
+    skos:definition "Identifier of a researcher profile in Web of Science."@en ;
+    skos:example "A-1234-2010" ;
+    dct:creator agent:clarivate .
+
+idscheme:iris a skos:ConceptScheme ;
+    skos:prefLabel "IRIS ID"@en ;
+    skos:definition "Identifier of a person profile in the IRIS research information system of a university."@en ;
+    skos:scopeNote "Each university has its own IRIS installation, which assigns its own IDs: an ID is unique only together with the university that assigned it, given by fid:issuedBy (required for this scheme). A scholar who has worked at several universities has several IRIS IDs, all still valid."@en ;
+    skos:example "34567" .
+
+
+#################################################################
+#    Identifiers of publications and venues
+#################################################################
+
+idscheme:doi a skos:ConceptScheme ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "Digital Object Identifier of a publication. Value without the https://doi.org/ prefix."@en ;
+    skos:example "10.1016/j.websem.2026.100885" ;
+    dct:creator agent:doi-foundation ;
+    rdfs:seeAlso <https://www.doi.org> .
+
+idscheme:scopus-id a skos:ConceptScheme ;
+    skos:prefLabel "Scopus ID"@en ;
+    skos:definition "Identifier of a document record in Scopus."@en ;
+    dct:creator agent:elsevier .
+
+idscheme:scopus-eid a skos:ConceptScheme ;
+    skos:prefLabel "Scopus EID"@en ;
+    skos:definition "Electronic identifier of a document record in Scopus (e.g. 2-s2.0- followed by the Scopus ID)."@en ;
+    dct:creator agent:elsevier .
+
+idscheme:scopus-source-id a skos:ConceptScheme ;
+    skos:prefLabel "Scopus source ID"@en ;
+    skos:definition "Identifier of a source (journal, book series, conference proceedings) in Scopus."@en ;
+    dct:creator agent:elsevier .
+
+idscheme:issn a skos:ConceptScheme ;
+    skos:prefLabel "ISSN"@en ;
+    skos:definition "International Standard Serial Number of a serial publication, in print or electronic form (ISSN and eISSN)."@en ;
+    skos:example "1570-8268" ;
+    dct:creator agent:issn-ic ;
+    rdfs:seeAlso <https://www.issn.org> .
+
+idscheme:isbn a skos:ConceptScheme ;
+    skos:prefLabel "ISBN"@en ;
+    skos:definition "International Standard Book Number of a book or of a book edition."@en ;
+    dct:creator agent:isbn-agency ;
+    rdfs:seeAlso <https://www.isbn-international.org> .
+
+
+#################################################################
+#    Identifiers of organizations
+#################################################################
+
+idscheme:scopus-affiliation-id a skos:ConceptScheme ;
+    skos:prefLabel "Scopus affiliation ID"@en ;
+    skos:definition "Identifier of an affiliation (organization) profile in Scopus."@en ;
+    dct:creator agent:elsevier .

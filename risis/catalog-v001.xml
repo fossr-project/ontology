@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Maps the FOSSR ontology IRIs to local files, so that owl:imports
      can be resolved (e.g. in Protégé) before the w3id redirects are active.
-     Keep this file in the same folder as the .ttl files. -->
+     Keep this file in the same folder as the .ttl files.
+     File names as in the GitHub repository. -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:1.0:catalog">
-    <uri id="publications" name="https://w3id.org/fossr/onto/publications" uri="publications.ttl"/>
+    <uri id="bibliographic-records" name="https://w3id.org/fossr/onto/bibliographic-records" uri="bibliographic-records.ttl"/>
     <uri id="documents"    name="https://w3id.org/fossr/onto/documents"    uri="documents.ttl"/>
-    <uri id="vocabularies" name="https://w3id.org/fossr/vocab"             uri="publication-vocabularies.ttl"/>
+    <uri id="bibliographic-records-vocabularies" name="https://w3id.org/fossr/vocab/bibliographic-records" uri="bibliographic-records-vocabularies.ttl"/>
+    <uri id="academic-career" name="https://w3id.org/fossr/onto/academic-career" uri="academics.ttl"/>
+    <uri id="academic-disciplines" name="https://w3id.org/fossr/vocab/academic-disciplines" uri="academics-disciplines-vocabularies.ttl"/>
+    <uri id="academics-position-types" name="https://w3id.org/fossr/vocab/academics" uri="academics-position-types-vocabularies.ttl"/>
+    <uri id="academics-organizations" name="https://w3id.org/fossr/vocab/academics-organizations" uri="academics-vocabularies.ttl"/>
+    <uri id="identifiers" name="https://w3id.org/fossr/onto/identifiers" uri="identifiers.ttl"/>
+    <uri id="identifier-schemes" name="https://w3id.org/fossr/vocab/identifier-schemes" uri="identifiers-vocabularies.ttl"/>
+    <uri id="alignments" name="https://w3id.org/fossr/onto/alignments" uri="alignments.ttl"/>
+    <uri id="agents" name="https://w3id.org/fossr/data/agents" uri="agents.ttl"/>
 </catalog>

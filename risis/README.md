@@ -23,8 +23,8 @@ The ontology is designed to integrate data from heterogeneous sources into a sin
 ## Design principles
 
 - **Modularity.** The ontology is a network of modules. Each module covers a coherent part of the domain and can be used and extended independently.
-- **Records vs. real-world entities.** The bibliographic-records module describes what each data source *says* (records: publication records, author profiles, organization profiles, venues). The documents and academic-career modules describe the *real-world* entities (documents, scholars). Records are linked to entities through `rec:describes`, and records of different sources describing the same entity are linked through `rec:hasAlias`. This makes it possible to keep the provenance of every statement and to reconcile conflicting sources.
-- **Reuse of standards.** Careers are modelled on the W3C Organization Ontology (`org:Membership`, `org:FormalOrganization`, `org:OrganizationalUnit`, `org:Role`). Persons build on FOAF, documents on DOLCE UltraLite information objects, and bibliographic metadata on Dublin Core and PRISM.
+- **Records vs. real-world entities.** The bibliographic-records module describes what each data source *says* (records: publication records, author profiles, organization profiles, venues). The documents and academic-career modules describe the *real-world* entities (documents, scholars). Records are linked to entities through `rec:describes` (inverse `rec:isDescribedBy`), with one subproperty per kind of record (`rec:isPublicationRecordOf`, `rec:isAuthorProfileOf`, `rec:isOrganizationProfileOf`), and records of different sources describing the same entity are linked through `rec:hasAlias`. This makes it possible to keep the provenance of every statement and to reconcile conflicting sources.
+- **Reuse of standards, through a separate alignment file.** The modules use their own terms for the domain (e.g. `ac:Institution`, `ac:OrganizationalUnit`, `ac:atUnit`) and do not depend on external ontologies; `alignments.ttl` links them to the W3C Organization Ontology (a position is an `org:Membership`, a position type an `org:Role`, an institution an `org:FormalOrganization`), FOAF (scholars are `foaf:Person`) and DOLCE UltraLite (records and documents are `dul:InformationObject`). Criterion: domain terms used in the data are FOSSR terms aligned to the external ones; external terms used only in the schema (as superclasses or superproperties) appear only in the alignment file. Standard vocabularies for structure and metadata (SKOS, Dublin Core, PRISM, FOAF for agents) are used directly.
 - **Classifications as SKOS vocabularies.** Position types, employment types, working-time regimes, organization types, disciplinary classifications, and Scopus document and source types are SKOS concepts in separate vocabulary files, typed with the classes of the modules (e.g. `ac:PositionType`). New values can be added without changing the schema, and successions between editions of a classification are recorded with `dct:replaces` / `dct:isReplacedBy`.
 - **Documented design.** Every module and most vocabularies come with a Graffoo diagram (yEd `.graphml`), kept in sync with the Turtle files.
 
@@ -36,13 +36,16 @@ flowchart LR
     AC["<b>Academic career</b><br/>academics.ttl"]
     PUB["<b>Bibliographic records</b><br/>bibliographic-records.ttl"]
     DOC["<b>Documents</b><br/>documents.ttl"]
+    IDF["<b>Identifiers</b><br/>identifiers.ttl"]
     PHD["<b>PhD</b><br/>(planned)"]
   end
+  ALN["<b>Alignments</b><br/>alignments.ttl"]
   subgraph VOC["Controlled vocabularies (SKOS)"]
     VORG["Organization types<br/>academics-vocabularies.ttl"]
     VPOS["Position types, employment types,<br/>working-time regimes<br/>academics-position-types-vocabularies.ttl"]
     VDIS["Academic disciplines<br/>academics-disciplines-vocabularies.ttl"]
     VPUB["Scopus document and source types<br/>bibliographic-records-vocabularies.ttl"]
+    VIDS["Identifier schemes<br/>identifiers-vocabularies.ttl"]
   end
   subgraph EXT["Reused external ontologies"]
     ORG["W3C ORG"]
@@ -55,15 +58,21 @@ flowchart LR
   AC -- "owl:imports" --> VPOS
   AC -- "owl:imports" --> VDIS
   PUB -- "owl:imports" --> VPUB
+  IDF -- "owl:imports" --> VIDS
+  AC -. "fid:hasIdentifier" .-> IDF
+  PUB -. "rec:hasIdentifier" .-> IDF
   AC -. "ac:wrote" .-> DOC
   AC -. "ac:inPublication" .-> DOC
-  PUB -. "rec:describes" .-> DOC
+  PUB -. "rec:isPublicationRecordOf" .-> DOC
   PUB -. "rec:isAuthorProfileOf" .-> AC
   PHD -.-> AC
-  AC -.-> ORG
-  AC -.-> FOAF
-  DOC -.-> DUL
-  PUB -.-> DUL
+  ALN -- "owl:imports" --> AC
+  ALN -- "owl:imports" --> PUB
+  ALN -- "owl:imports" --> DOC
+  ALN -- "owl:imports" --> IDF
+  ALN -.-> ORG
+  ALN -.-> FOAF
+  ALN -.-> DUL
   PUB -.-> MD
   VOC -.-> SKOS
   classDef planned stroke-dasharray: 5 5,color:#777;
@@ -74,9 +83,11 @@ flowchart LR
 
 | Module | What it represents | Ontology IRI (prefix) | Turtle | Graffoo diagram |
 |---|---|---|---|---|
-| **Academic career** | Scholars and their careers. A *position* (`ac:Position`, an `org:Membership`) is the continuous service of a scholar at an institution (the legal entity, e.g. a university or CNR) with a given position type and employment type. Within a position, the module records dated attachments to home units (departments, institutes) and secondments, the site of work, and the working-time regime over time. Each position is placed in the Italian classification of academic disciplines (2015 system: settore concorsuale + SSD; 2024 system: GSD + SSD). Scholars carry their identifiers (ORCID, Scopus author ID, Web of Science ResearcherID as subproperties of `ac:identifier`; IRIS IDs together with the university that assigned them), and positions the employee number (matricola). The module also covers authorship of documents and co-authorship relations between scholars. | `https://w3id.org/fossr/onto/academic-career` (`ac:`) | `academics.ttl` | `academics.graphml` |
+| **Academic career** | Scholars and their careers. A *position* (`ac:Position`, aligned to `org:Membership`) is the continuous service of a scholar at an institution (`ac:Institution`: the legal entity, e.g. a university or CNR) with a given position type and employment type. Within a position, the module records dated attachments to home units (departments, institutes) and secondments, the site of work, and the working-time regime over time. Each position is placed in the Italian classification of academic disciplines (2015 system: settore concorsuale + SSD; 2024 system: GSD + SSD). Scholars have identifiers (ORCID iD, Scopus author ID, Web of Science ResearcherID, IRIS IDs) through `fid:hasIdentifier` (identifiers module), and positions the employee number (matricola). The module also covers the organizations (institutions, organizational units, sites and their hierarchy), authorship of documents and co-authorship relations between scholars. | `https://w3id.org/fossr/onto/academic-career` (`ac:`) | `academics.ttl` | `academics.graphml` |
 | **Bibliographic records** | What bibliographic data sources (currently Scopus) state about publications, authors, organizations and venues: publication records with ordered author and reference lists, author profiles and names, organization profiles and their hierarchy, venues and venue issues, identifiers (DOI, Scopus ID, ORCID, ISSN, ISBN…), data sources and classifications. Every record is extracted from exactly one data source and is linked to the real-world entity it describes. | `https://w3id.org/fossr/onto/bibliographic-records` (`rec:`) | `bibliographic-records.ttl` | `bibliographic-records.graphml` |
 | **Documents** | Real-world documents (scholarly publications, project deliverables, reports, administrative documents such as minutes), independent of the data sources that describe them. | `https://w3id.org/fossr/onto/documents` (`doc:`) | `documents.ttl` | `documents.graphml` |
+| **Identifiers** | Identifiers shared by all the modules (scholars, source records, documents): an identifier (`fid:Identifier`) is a SKOS concept of its identifier scheme (ORCID iD, Scopus author ID, Web of Science ResearcherID, IRIS ID, DOI, EID, ISSN, ISBN…) with its value as `skos:notation`, linked with `fid:hasIdentifier`. Identifier nodes are shared and have deterministic IRIs, `https://w3id.org/fossr/data/identifier/{scheme}/{value}`. For schemes whose values are assigned by several issuers (IRIS: one installation per university), `fid:issuedBy` gives the issuer and the IRI is `.../{scheme}/{issuer}/{value}`. | `https://w3id.org/fossr/onto/identifiers` (`fid:`) | `identifiers.ttl` | `identifiers.graphml` |
+| **Alignments** | Subclass and subproperty axioms from the terms of the modules to W3C ORG, FOAF and DOLCE UltraLite (one section per module). | `https://w3id.org/fossr/onto/alignments` | `alignments.ttl` | — (external classes in grey in the module diagrams) |
 | **PhD** *(planned)* | Doctoral education: PhD programmes, cycles, supervision and theses. | — | — | placeholder in `academics.graphml` |
 
 ## Controlled vocabularies
@@ -85,9 +96,10 @@ The vocabularies are SKOS concept schemes, kept in separate files so that they c
 
 | File | Ontology IRI | Concept schemes | Content | Used by | Graffoo diagram |
 |---|---|---|---|---|---|
-| `academics-vocabularies.ttl` | `https://w3id.org/fossr/vocab/academics-organizations` | `vocab:organization-types`<br/>`vocab:it-university-types` | **Organization types**: FOSSR types of organizations (university, research organization, company, foundation, consortium, association) and of their units (school, department, institute, interdepartmental centre, research group, laboratory), with mappings to VIVO classes (`skos:closeMatch`). **Italian university types** of the MUR Cercauniversità service (state, non-state, online, for foreigners, special institutes, superior schools, advanced doctoral institutes), each a `skos:broadMatch` of *university*. Used with `ac:hasOrganizationType` (subproperty of `org:classification`). | Academic career | `academics-vocabularies.graphml` |
+| `academics-vocabularies.ttl` | `https://w3id.org/fossr/vocab/academics-organizations` | `vocab:organization-types`<br/>`vocab:it-university-types` | **Organization types**: FOSSR types of organizations (university, research organization, company, foundation, consortium, association) and of their units (school, department, institute, interdepartmental centre, research group, laboratory), with mappings to VIVO classes (`skos:closeMatch`). **Italian university types** of the MUR Cercauniversità service (state, non-state, online, for foreigners, special institutes, superior schools, advanced doctoral institutes), each a `skos:broadMatch` of *university*. Used with `ac:hasOrganizationType` (aligned to `org:classification` in `alignments.ttl`). | Academic career | `academics-vocabularies.graphml` |
 | `academics-position-types-vocabularies.ttl` | `https://w3id.org/fossr/vocab/academics` | `vocab:it-university-position-types`<br/>`vocab:it-epr-position-types`<br/>`vocab:employment-types`<br/>`vocab:working-time-regimes` | **Position types (qualifiche)** of Italian universities (professors of first and second tier, permanent and fixed-term researchers including RTDa, RTDb and RTT, pre-tenure positions, historical figures), with the Cercauniversità strings as `skos:hiddenLabel` and successions between figures (`dct:replaces`). **Position types of Italian public research organizations** (EPR: researchers, technologists, technical and administrative staff), with the levels I–VIII as `skos:Collection`s. **Equivalent tiers** between universities and EPRs (collections `grade-it:fascia-1/2/3`, after D.M. 367/2022). **Employment types** (permanent, fixed-term, research grant, collaboration; *provisional*) and **working-time regimes** (full time, definite time, part time). | Academic career | `academics-position-types-vocabularies.graphml` |
 | `academics-disciplines-vocabularies.ttl` | `https://w3id.org/fossr/vocab/academic-disciplines` | `vocab:it-cun-areas`<br/>`vocab:it-academic-disciplines-2015`<br/>`vocab:it-academic-disciplines-2024` | **Italian classification of academic disciplines.** The 14 CUN areas, shared by both systems. The 2015 system (D.M. 855/2015): 88 macro-sectors, 190 settori concorsuali, 370 SSDs. The 2024 system (D.M. 639/2024): 190 gruppi scientifico-disciplinari (GSD), 366 SSDs. 2015 concepts are linked to their 2024 successors with `dct:isReplacedBy` and to the AgID/OntoPiA vocabulary with `skos:exactMatch`. | Academic career | — (the classes are shown in `academics.graphml`) |
+| `identifiers-vocabularies.ttl` | `https://w3id.org/fossr/vocab/identifier-schemes` | `idscheme:orcid`, `idscheme:scopus-author-id`, `idscheme:wos-researcher-id`, `idscheme:iris`, `idscheme:doi`, `idscheme:scopus-id`, `idscheme:scopus-eid`, `idscheme:scopus-source-id`, `idscheme:issn`, `idscheme:isbn`, `idscheme:scopus-affiliation-id` | **Identifier schemes**: one SKOS concept scheme per kind of identifier, with the agent that assigns its identifiers (`dct:creator`). The identifiers themselves are data (`fid:Identifier` nodes). | Identifiers | `identifiers-vocabularies.graphml` |
 | `bibliographic-records-vocabularies.ttl` | `https://w3id.org/fossr/vocab/bibliographic-records` | `vocab:scopus-document-types`<br/>`vocab:scopus-source-types` | **Scopus document types** (values of the Scopus `subtype` field, e.g. article, conference paper, book chapter) and **Scopus source types** (values of `prism:aggregationType`, e.g. journal, book series, conference proceeding), with Scopus as data source and issuer. | Bibliographic records | `bibliographic-records-vocabularies.graphml` |
 
 ## Provenance
@@ -119,6 +131,8 @@ The agents (persons and organizations) are described once, in `agents.ttl` (`htt
 | `rec:` | `https://w3id.org/fossr/onto/bibliographic-records/` |
 | `doc:` | `https://w3id.org/fossr/onto/documents/` |
 | `vocab:` | `https://w3id.org/fossr/vocab/` |
+| `fid:` | `https://w3id.org/fossr/onto/identifiers/` |
+| `idscheme:` | `https://w3id.org/fossr/vocab/identifier-schemes/` |
 | `agent:` | `https://w3id.org/fossr/data/agent/` |
 | `org:` | `http://www.w3.org/ns/org#` |
 | `foaf:` | `http://xmlns.com/foaf/0.1/` |
@@ -135,7 +149,8 @@ The `.graphml` files are diagrams in the [Graffoo](https://essepuntato.it/graffo
 - green parallelograms are datatypes;
 - pink circles are individuals;
 - blue arrows are object properties and green arrows are datatype properties;
-- black arrows are `rdfs:subClassOf` and `rdf:type`.
+- black arrows are `rdfs:subClassOf` and `rdf:type`;
+- grey rectangles are external classes: the axioms that link module terms to them are in `alignments.ttl`.
 
 The diagrams are the reference for the design of each module, and the Turtle files are kept consistent with them.
 
