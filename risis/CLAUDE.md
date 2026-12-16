@@ -14,7 +14,7 @@ Guide for Claude Code working in this repository. Read it together with `README.
 | File | Ontology IRI | Prefix | Content |
 |---|---|---|---|
 | `academics.ttl` | `https://w3id.org/fossr/onto/academic-career` | `ac:` | Scholars, positions, unit memberships, regimes, disciplinary categories, organizations (institutions, units, sites), authorship, co-authorship |
-| `bibliographic-records.ttl` | `https://w3id.org/fossr/onto/bibliographic-records` | `rec:` | What data sources say: publication records, author lists, author profiles, organization profiles, venues |
+| `bibliographic-records.ttl` | `https://w3id.org/fossr/onto/bibliographic-records` | `rec:` | What data sources say: publication records, author lists, author profiles, organization profiles, venues, classifications (subjects), citation records |
 | `documents.ttl` | `https://w3id.org/fossr/onto/documents` | `doc:` | Real-world documents (only `doc:Document` for now) |
 | `identifiers.ttl` | `https://w3id.org/fossr/onto/identifiers` | `fid:` | Shared identifier pattern (`fid:Identifier`, `fid:hasIdentifier`, `fid:issuedBy`) |
 | `alignments.ttl` | `https://w3id.org/fossr/onto/alignments` | — | Subclass/subproperty axioms from FOSSR terms to ORG, FOAF, DUL; imports all the modules |
@@ -22,6 +22,7 @@ Guide for Claude Code working in this repository. Read it together with `README.
 | `academics-position-types-vocabularies.ttl` | `https://w3id.org/fossr/vocab/academics` | `ptype-it:`, `ptype-epr:`, `emptype:`, `regime:` | Position types (universities, research organizations/EPR), employment types, working-time regimes |
 | `academics-disciplines-vocabularies.ttl` | `https://w3id.org/fossr/vocab/academic-disciplines` | `cunarea:`, `ad2015:`, `ad2024:` | CUN areas, SSD, recruitment fields, macro-sectors, disciplinary groups (2015 and 2024) |
 | `bibliographic-records-vocabularies.ttl` | `https://w3id.org/fossr/vocab/bibliographic-records` | `sdt:`, `sst:`, `src:` | Scopus document types and source types; data source `src:scopus` |
+| `bibliographic-records-asjc-vocabularies.ttl` | `https://w3id.org/fossr/vocab/asjc` | `asjc:` | Elsevier ASJC: 4 subject area groups, 27 subject areas (`asjc:COMP`, notations `"COMP"` and `"17"`), 334 subject categories (`asjc:1712`, notation `"1712"`); all concepts are also `rec:Subject` |
 | `identifiers-vocabularies.ttl` | `https://w3id.org/fossr/vocab/identifier-schemes` | `idscheme:` | Identifier schemes (ORCID, Scopus author ID, WoS, IRIS, DOI, Scopus ID/EID/source ID/affiliation ID, ISSN, ISBN) |
 | `agents.ttl` | `https://w3id.org/fossr/data/agents` | `agent:` | Persons and organizations cited in provenance and as creators of identifier schemes |
 | `catalog-v001.xml` | — | — | Maps ontology IRIs to local files (Protégé); update it for every new TTL |
@@ -44,7 +45,9 @@ Every module and most vocabularies have a Graffoo diagram with the same base nam
 7. **Identifiers.** An identifier is a `fid:Identifier`: a SKOS concept of its scheme (`skos:inScheme idscheme:…`), with the value as `skos:notation` in bare form (ORCID without `https://orcid.org/`, DOI without `https://doi.org/`). Entities link to it with `fid:hasIdentifier`; records with `rec:hasIdentifier` (subproperty: identifier as stated by the source). IRIS: a single scheme `idscheme:iris`; each IRIS ID has `fid:issuedBy` (the university). Identifier nodes are shared, with deterministic IRIs (below).
 8. **Co-authorship.** `ac:CoAuthorshipRelation` is **not materialised** when generating the knowledge graph: it is derived on demand from `ac:wrote` with SPARQL.
 9. **Property chains** (`rec:hasAttributedAuthor`, `rec:isAuthoredByProfile`, …) are derived: materialise them at import time when no reasoner is used.
-10. **Provenance (light).** Vocabularies and schemes: `dct:creator` = the agent that conceived the classification, `dct:source` = the document. Ontology files: `dct:creator` = the maintainer's ORCID, `dct:publisher` = `agent:fossr`, `agent:istc-cnr`. Records: `rec:extractedFrom` (e.g. `src:scopus`) and `rec:retrievedAt`.
+10. **Classification of records.** `rec:hasClassification` (record → `skos:Concept`) is the generic property for any classification a source assigns to a record; specific subproperties: `rec:hasSubject` (→ `rec:Subject`), `rec:hasPublicationType`, `rec:hasVenueType`, `rec:hasOrganizationType`. Scopus subjects are ASJC categories: ASJC classifies the source (journal, series, proceedings) and Scopus repeats it in each record; link the most specific category (4-digit code) and do not materialise the areas, which are derivable with `skos:broader`. No `ASJCSubject` subclass: the scheme is given by `skos:inScheme`. Codes `XX00` are categories ("General …"), not areas.
+11. **Citations.** Citation counts are snapshots: `rec:PublicationRecord` `rec:hasCitationRecord` `rec:CitationRecord` (a `rec:Record`, with `rec:extractedFrom` and `rec:retrievedAt`; a new one at each extraction). The total is `rec:citedByCount` on the citation record; yearly counts are `rec:YearlyCitationCount` nodes (`rec:hasYearlyCitationCount`, with `rec:citationYear` as `xsd:gYear` and `rec:citationCount`). Years to record: from the first year with citations, or the publication year if earlier, up to the year of extraction, including zeros; omit the other years of the export window. The yearly counts must sum to the total. `rec:retrievedAt` is `xsd:date` or `xsd:dateTime`.
+12. **Provenance (light).** Vocabularies and schemes: `dct:creator` = the agent that conceived the classification, `dct:source` = the document. Ontology files: `dct:creator` = the maintainer's ORCID, `dct:publisher` = `agent:fossr`, `agent:istc-cnr`. Records: `rec:extractedFrom` (e.g. `src:scopus`) and `rec:retrievedAt`.
 
 ## IRI conventions for data
 
@@ -71,6 +74,7 @@ Input: about 5000 Scopus article records and about 150 CNR employees.
 - **Personal data.** Staff data are personal data: keep raw input files out of git (e.g. `data/raw/` in `.gitignore`) unless the maintainer says otherwise. Do not print personal data in commit messages or docs.
 - **RML where possible.** Use RML (or YARRRML) for the mechanical mapping: Scopus records → `rec:` (publication records, author lists with `rec:AuthorItem`/`rec:index`, author profiles, stated names and affiliations, venues, types from `sdt:`/`sst:`, identifiers); staff data → `ac:Scholar`, `ac:Position`, `ac:UnitMembership`, organizations. Suggested engine: Morph-KGC (Python, `pip install morph-kgc`); RMLMapper (Java) is an alternative. Keep mappings in a dedicated folder (e.g. `mappings/`).
 - **Not in RML**: value normalisation that RML cannot express cleanly, linking source profiles to scholars (disambiguation), creating verified `doc:Document` and `ac:wrote`, materialising property chains. Do these as SPARQL CONSTRUCT or Python steps after RML, and document the pipeline order.
+- **Scopus citation exports**: the record `_id` is a string with leading zeros (e.g. `'0000049022'`): never read it as a number. The export window may include years before publication and after the export date: apply principle 11.
 - Validate the output: Turtle syntax, every class and property used must exist in the modules or vocabularies, vocabulary concepts must exist (e.g. a position type must be a concept of `ptype-it:` or `ptype-epr:`). SHACL shapes are planned but not written yet.
 
 ## Checks before handing over changes to the ontology
@@ -81,4 +85,4 @@ Input: about 5000 Scopus article records and about 150 CNR employees.
 
 ## Pending work (not started)
 
-SHACL shapes; documents module (verified documents, DOIs, real venues); PhD module; missing `dct:source` for EPR, regimes and Scopus schemes; for the ontology paper (Journal of Web Semantics, eXtreme Design): user stories, competency questions with OWLUnit tests, `design-decisions.md` with rejected alternatives.
+SHACL shapes (including: yearly citation counts sum to `rec:citedByCount`, one `rec:YearlyCitationCount` per year per citation record); documents module (verified documents, DOIs, real venues); PhD module; missing `dct:source` for EPR, regimes and Scopus schemes; for the ontology paper (Journal of Web Semantics, eXtreme Design): user stories, competency questions with OWLUnit tests, `design-decisions.md` with rejected alternatives.
