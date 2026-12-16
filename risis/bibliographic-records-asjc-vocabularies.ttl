@@ -1,0 +1,2323 @@
+@prefix agent: <https://w3id.org/fossr/data/agent/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rec: <https://w3id.org/fossr/onto/bibliographic-records/> .
+@prefix vocab: <https://w3id.org/fossr/vocab/> .
+@prefix asjc: <https://w3id.org/fossr/vocab/asjc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fossr/vocab/asjc> a owl:Ontology ;
+    rdfs:label "FOSSR controlled vocabularies: ASJC subject classification"@en ;
+    dc:description "The All Science Journal Classification (ASJC) by Elsevier, used by Scopus (and by SCImago) to classify the sources it indexes (journals, book series, conference proceedings), as a SKOS concept scheme with three levels: 4 subject area groups (Life, Physical, Health, Social Sciences & Humanities), 27 subject areas (identified by their Scopus abbreviation, e.g. COMP, as in the @abbrev attribute of Scopus records and in the SUBJAREA search field; they also have as second skos:notation their 2-digit numeric code, e.g. \"17\", used in SciVal and equal to the first two digits of their categories) and 334 subject categories (identified by their 4-digit ASJC code, e.g. 1712, as in the @code attribute of Scopus records). The subject area Multidisciplinary (MULT) belongs to no group. Codes XX00 are categories (e.g. 1700 General Computer Science), not the subject areas themselves. Category names and groups from the Elsevier support page (dct:source), retrieved 2026-12-16; subject area names from the Scopus subject area abbreviations; 2-digit area codes from the Elsevier classification list (ASJC sheet). Used by the bibliographic-records module (https://w3id.org/fossr/onto/bibliographic-records), whose records link to the categories with rec:hasSubject. Provenance convention as in the other FOSSR vocabularies: the concept scheme has as dct:creator the agent that conceived it; this file (its formalization in SKOS) has as dct:creator its author and as dct:publisher FOSSR and ISTC-CNR."@en ;
+    dct:creator <https://orcid.org/0000-0001-6577-5606> ;
+    dct:publisher agent:fossr , agent:istc-cnr ;
+    owl:versionInfo "0.2 (2026-12-16)" .
+
+#################################################################
+#    Concept scheme and levels
+#################################################################
+
+vocab:asjc a skos:ConceptScheme ;
+    skos:prefLabel "All Science Journal Classification (ASJC)"@en ;
+    dc:description "Subject classification of the sources indexed by Scopus. In Scopus records the categories of the source are repeated in each record (subject-areas, and the ASJC and SUBJABBR classification groups)."@en ;
+    dct:creator agent:elsevier ;
+    dct:source <https://www.elsevier.support/scopus/answer/what-is-the-complete-list-of-asjc-subject-areas-in-scopus> ;
+    skos:hasTopConcept asjc:life-sciences , asjc:physical-sciences , asjc:health-sciences , asjc:social-sciences-humanities , asjc:MULT .
+
+asjc:subject-area-groups a skos:Collection ;
+    skos:prefLabel "ASJC subject area groups"@en ;
+    skos:member asjc:life-sciences , asjc:physical-sciences , asjc:health-sciences , asjc:social-sciences-humanities .
+
+asjc:subject-areas a skos:Collection ;
+    skos:prefLabel "ASJC subject areas"@en ;
+    skos:member asjc:MULT , asjc:AGRI , asjc:ARTS , asjc:BIOC , asjc:BUSI , asjc:CENG , asjc:CHEM , asjc:COMP , asjc:DECI ,
+        asjc:EART , asjc:ECON , asjc:ENER , asjc:ENGI , asjc:ENVI , asjc:IMMU , asjc:MATE , asjc:MATH , asjc:MEDI ,
+        asjc:NEUR , asjc:NURS , asjc:PHAR , asjc:PHYS , asjc:PSYC , asjc:SOCI , asjc:VETE , asjc:DENT , asjc:HEAL .
+
+asjc:subject-categories a skos:Collection ;
+    skos:prefLabel "ASJC subject categories"@en ;
+    skos:member asjc:1000 , asjc:1100 , asjc:1101 , asjc:1102 , asjc:1103 , asjc:1104 , asjc:1105 , asjc:1106 , asjc:1107 , asjc:1108 ,
+        asjc:1109 , asjc:1110 , asjc:1111 , asjc:1200 , asjc:1201 , asjc:1202 , asjc:1203 , asjc:1204 , asjc:1205 , asjc:1206 ,
+        asjc:1207 , asjc:1208 , asjc:1209 , asjc:1210 , asjc:1211 , asjc:1212 , asjc:1213 , asjc:1300 , asjc:1301 , asjc:1302 ,
+        asjc:1303 , asjc:1304 , asjc:1305 , asjc:1306 , asjc:1307 , asjc:1308 , asjc:1309 , asjc:1310 , asjc:1311 , asjc:1312 ,
+        asjc:1313 , asjc:1314 , asjc:1315 , asjc:1400 , asjc:1401 , asjc:1402 , asjc:1403 , asjc:1404 , asjc:1405 , asjc:1406 ,
+        asjc:1407 , asjc:1408 , asjc:1409 , asjc:1410 , asjc:1500 , asjc:1501 , asjc:1502 , asjc:1503 , asjc:1504 , asjc:1505 ,
+        asjc:1506 , asjc:1507 , asjc:1508 , asjc:1600 , asjc:1601 , asjc:1602 , asjc:1603 , asjc:1604 , asjc:1605 , asjc:1606 ,
+        asjc:1607 , asjc:1700 , asjc:1701 , asjc:1702 , asjc:1703 , asjc:1704 , asjc:1705 , asjc:1706 , asjc:1707 , asjc:1708 ,
+        asjc:1709 , asjc:1710 , asjc:1711 , asjc:1712 , asjc:1800 , asjc:1801 , asjc:1802 , asjc:1803 , asjc:1804 , asjc:1900 ,
+        asjc:1901 , asjc:1902 , asjc:1903 , asjc:1904 , asjc:1905 , asjc:1906 , asjc:1907 , asjc:1908 , asjc:1909 , asjc:1910 ,
+        asjc:1911 , asjc:1912 , asjc:1913 , asjc:2000 , asjc:2001 , asjc:2002 , asjc:2003 , asjc:2100 , asjc:2101 , asjc:2102 ,
+        asjc:2103 , asjc:2104 , asjc:2105 , asjc:2200 , asjc:2201 , asjc:2202 , asjc:2203 , asjc:2204 , asjc:2205 , asjc:2206 ,
+        asjc:2207 , asjc:2208 , asjc:2209 , asjc:2210 , asjc:2211 , asjc:2212 , asjc:2213 , asjc:2214 , asjc:2215 , asjc:2216 ,
+        asjc:2300 , asjc:2301 , asjc:2302 , asjc:2303 , asjc:2304 , asjc:2305 , asjc:2306 , asjc:2307 , asjc:2308 , asjc:2309 ,
+        asjc:2310 , asjc:2311 , asjc:2312 , asjc:2400 , asjc:2401 , asjc:2402 , asjc:2403 , asjc:2404 , asjc:2405 , asjc:2406 ,
+        asjc:2500 , asjc:2501 , asjc:2502 , asjc:2503 , asjc:2504 , asjc:2505 , asjc:2506 , asjc:2507 , asjc:2508 , asjc:2600 ,
+        asjc:2601 , asjc:2602 , asjc:2603 , asjc:2604 , asjc:2605 , asjc:2606 , asjc:2607 , asjc:2608 , asjc:2609 , asjc:2610 ,
+        asjc:2611 , asjc:2612 , asjc:2613 , asjc:2614 , asjc:2700 , asjc:2701 , asjc:2702 , asjc:2703 , asjc:2704 , asjc:2705 ,
+        asjc:2706 , asjc:2707 , asjc:2708 , asjc:2709 , asjc:2710 , asjc:2711 , asjc:2712 , asjc:2713 , asjc:2714 , asjc:2715 ,
+        asjc:2716 , asjc:2717 , asjc:2718 , asjc:2719 , asjc:2720 , asjc:2721 , asjc:2722 , asjc:2723 , asjc:2724 , asjc:2725 ,
+        asjc:2726 , asjc:2727 , asjc:2728 , asjc:2729 , asjc:2730 , asjc:2731 , asjc:2732 , asjc:2733 , asjc:2734 , asjc:2735 ,
+        asjc:2736 , asjc:2737 , asjc:2738 , asjc:2739 , asjc:2740 , asjc:2741 , asjc:2742 , asjc:2743 , asjc:2744 , asjc:2745 ,
+        asjc:2746 , asjc:2747 , asjc:2748 , asjc:2800 , asjc:2801 , asjc:2802 , asjc:2803 , asjc:2804 , asjc:2805 , asjc:2806 ,
+        asjc:2807 , asjc:2808 , asjc:2809 , asjc:2900 , asjc:2901 , asjc:2902 , asjc:2903 , asjc:2904 , asjc:2905 , asjc:2906 ,
+        asjc:2907 , asjc:2908 , asjc:2909 , asjc:2910 , asjc:2911 , asjc:2912 , asjc:2913 , asjc:2914 , asjc:2915 , asjc:2916 ,
+        asjc:2917 , asjc:2918 , asjc:2919 , asjc:2920 , asjc:2921 , asjc:2922 , asjc:2923 , asjc:3000 , asjc:3001 , asjc:3002 ,
+        asjc:3003 , asjc:3004 , asjc:3005 , asjc:3100 , asjc:3101 , asjc:3102 , asjc:3103 , asjc:3104 , asjc:3105 , asjc:3106 ,
+        asjc:3107 , asjc:3108 , asjc:3109 , asjc:3110 , asjc:3200 , asjc:3201 , asjc:3202 , asjc:3203 , asjc:3204 , asjc:3205 ,
+        asjc:3206 , asjc:3207 , asjc:3300 , asjc:3301 , asjc:3302 , asjc:3303 , asjc:3304 , asjc:3305 , asjc:3306 , asjc:3307 ,
+        asjc:3308 , asjc:3309 , asjc:3310 , asjc:3311 , asjc:3312 , asjc:3313 , asjc:3314 , asjc:3315 , asjc:3316 , asjc:3317 ,
+        asjc:3318 , asjc:3319 , asjc:3320 , asjc:3321 , asjc:3322 , asjc:3400 , asjc:3401 , asjc:3402 , asjc:3403 , asjc:3404 ,
+        asjc:3500 , asjc:3501 , asjc:3502 , asjc:3503 , asjc:3504 , asjc:3505 , asjc:3506 , asjc:3600 , asjc:3601 , asjc:3602 ,
+        asjc:3603 , asjc:3604 , asjc:3605 , asjc:3606 , asjc:3607 , asjc:3608 , asjc:3609 , asjc:3610 , asjc:3611 , asjc:3612 ,
+        asjc:3613 , asjc:3614 , asjc:3615 , asjc:3616 .
+
+#################################################################
+#    Subject area groups
+#################################################################
+
+asjc:life-sciences a skos:Concept , rec:Subject ;
+    skos:prefLabel "Life Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:topConceptOf vocab:asjc ;
+    skos:narrower asjc:AGRI , asjc:BIOC , asjc:IMMU , asjc:NEUR , asjc:PHAR .
+
+asjc:physical-sciences a skos:Concept , rec:Subject ;
+    skos:prefLabel "Physical Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:topConceptOf vocab:asjc ;
+    skos:narrower asjc:CENG , asjc:CHEM , asjc:COMP , asjc:EART , asjc:ENER , asjc:ENGI , asjc:ENVI , asjc:MATE , asjc:MATH , asjc:PHYS .
+
+asjc:health-sciences a skos:Concept , rec:Subject ;
+    skos:prefLabel "Health Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:topConceptOf vocab:asjc ;
+    skos:narrower asjc:MEDI , asjc:NURS , asjc:VETE , asjc:DENT , asjc:HEAL .
+
+asjc:social-sciences-humanities a skos:Concept , rec:Subject ;
+    skos:prefLabel "Social Sciences & Humanities"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:topConceptOf vocab:asjc ;
+    skos:narrower asjc:ARTS , asjc:BUSI , asjc:DECI , asjc:ECON , asjc:PSYC , asjc:SOCI .
+
+#################################################################
+#    Subject areas (notation: Scopus abbreviation)
+#################################################################
+
+asjc:MULT a skos:Concept , rec:Subject ;
+    skos:notation "MULT" , "10" ;
+    skos:prefLabel "Multidisciplinary"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:topConceptOf vocab:asjc ;
+    skos:narrower asjc:1000 .
+
+asjc:AGRI a skos:Concept , rec:Subject ;
+    skos:notation "AGRI" , "11" ;
+    skos:prefLabel "Agricultural and Biological Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:life-sciences ;
+    skos:narrower asjc:1100 , asjc:1101 , asjc:1102 , asjc:1103 , asjc:1104 , asjc:1105 , asjc:1106 , asjc:1107 , asjc:1108 , asjc:1109 ,
+        asjc:1110 , asjc:1111 .
+
+asjc:ARTS a skos:Concept , rec:Subject ;
+    skos:notation "ARTS" , "12" ;
+    skos:prefLabel "Arts and Humanities"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:social-sciences-humanities ;
+    skos:narrower asjc:1200 , asjc:1201 , asjc:1202 , asjc:1203 , asjc:1204 , asjc:1205 , asjc:1206 , asjc:1207 , asjc:1208 , asjc:1209 ,
+        asjc:1210 , asjc:1211 , asjc:1212 , asjc:1213 .
+
+asjc:BIOC a skos:Concept , rec:Subject ;
+    skos:notation "BIOC" , "13" ;
+    skos:prefLabel "Biochemistry, Genetics and Molecular Biology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:life-sciences ;
+    skos:narrower asjc:1300 , asjc:1301 , asjc:1302 , asjc:1303 , asjc:1304 , asjc:1305 , asjc:1306 , asjc:1307 , asjc:1308 , asjc:1309 ,
+        asjc:1310 , asjc:1311 , asjc:1312 , asjc:1313 , asjc:1314 , asjc:1315 .
+
+asjc:BUSI a skos:Concept , rec:Subject ;
+    skos:notation "BUSI" , "14" ;
+    skos:prefLabel "Business, Management and Accounting"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:social-sciences-humanities ;
+    skos:narrower asjc:1400 , asjc:1401 , asjc:1402 , asjc:1403 , asjc:1404 , asjc:1405 , asjc:1406 , asjc:1407 , asjc:1408 , asjc:1409 ,
+        asjc:1410 .
+
+asjc:CENG a skos:Concept , rec:Subject ;
+    skos:notation "CENG" , "15" ;
+    skos:prefLabel "Chemical Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:1500 , asjc:1501 , asjc:1502 , asjc:1503 , asjc:1504 , asjc:1505 , asjc:1506 , asjc:1507 , asjc:1508 .
+
+asjc:CHEM a skos:Concept , rec:Subject ;
+    skos:notation "CHEM" , "16" ;
+    skos:prefLabel "Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:1600 , asjc:1601 , asjc:1602 , asjc:1603 , asjc:1604 , asjc:1605 , asjc:1606 , asjc:1607 .
+
+asjc:COMP a skos:Concept , rec:Subject ;
+    skos:notation "COMP" , "17" ;
+    skos:prefLabel "Computer Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:1700 , asjc:1701 , asjc:1702 , asjc:1703 , asjc:1704 , asjc:1705 , asjc:1706 , asjc:1707 , asjc:1708 , asjc:1709 ,
+        asjc:1710 , asjc:1711 , asjc:1712 .
+
+asjc:DECI a skos:Concept , rec:Subject ;
+    skos:notation "DECI" , "18" ;
+    skos:prefLabel "Decision Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:social-sciences-humanities ;
+    skos:narrower asjc:1800 , asjc:1801 , asjc:1802 , asjc:1803 , asjc:1804 .
+
+asjc:EART a skos:Concept , rec:Subject ;
+    skos:notation "EART" , "19" ;
+    skos:prefLabel "Earth and Planetary Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:1900 , asjc:1901 , asjc:1902 , asjc:1903 , asjc:1904 , asjc:1905 , asjc:1906 , asjc:1907 , asjc:1908 , asjc:1909 ,
+        asjc:1910 , asjc:1911 , asjc:1912 , asjc:1913 .
+
+asjc:ECON a skos:Concept , rec:Subject ;
+    skos:notation "ECON" , "20" ;
+    skos:prefLabel "Economics, Econometrics and Finance"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:social-sciences-humanities ;
+    skos:narrower asjc:2000 , asjc:2001 , asjc:2002 , asjc:2003 .
+
+asjc:ENER a skos:Concept , rec:Subject ;
+    skos:notation "ENER" , "21" ;
+    skos:prefLabel "Energy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:2100 , asjc:2101 , asjc:2102 , asjc:2103 , asjc:2104 , asjc:2105 .
+
+asjc:ENGI a skos:Concept , rec:Subject ;
+    skos:notation "ENGI" , "22" ;
+    skos:prefLabel "Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:2200 , asjc:2201 , asjc:2202 , asjc:2203 , asjc:2204 , asjc:2205 , asjc:2206 , asjc:2207 , asjc:2208 , asjc:2209 ,
+        asjc:2210 , asjc:2211 , asjc:2212 , asjc:2213 , asjc:2214 , asjc:2215 , asjc:2216 .
+
+asjc:ENVI a skos:Concept , rec:Subject ;
+    skos:notation "ENVI" , "23" ;
+    skos:prefLabel "Environmental Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:2300 , asjc:2301 , asjc:2302 , asjc:2303 , asjc:2304 , asjc:2305 , asjc:2306 , asjc:2307 , asjc:2308 , asjc:2309 ,
+        asjc:2310 , asjc:2311 , asjc:2312 .
+
+asjc:IMMU a skos:Concept , rec:Subject ;
+    skos:notation "IMMU" , "24" ;
+    skos:prefLabel "Immunology and Microbiology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:life-sciences ;
+    skos:narrower asjc:2400 , asjc:2401 , asjc:2402 , asjc:2403 , asjc:2404 , asjc:2405 , asjc:2406 .
+
+asjc:MATE a skos:Concept , rec:Subject ;
+    skos:notation "MATE" , "25" ;
+    skos:prefLabel "Materials Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:2500 , asjc:2501 , asjc:2502 , asjc:2503 , asjc:2504 , asjc:2505 , asjc:2506 , asjc:2507 , asjc:2508 .
+
+asjc:MATH a skos:Concept , rec:Subject ;
+    skos:notation "MATH" , "26" ;
+    skos:prefLabel "Mathematics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:2600 , asjc:2601 , asjc:2602 , asjc:2603 , asjc:2604 , asjc:2605 , asjc:2606 , asjc:2607 , asjc:2608 , asjc:2609 ,
+        asjc:2610 , asjc:2611 , asjc:2612 , asjc:2613 , asjc:2614 .
+
+asjc:MEDI a skos:Concept , rec:Subject ;
+    skos:notation "MEDI" , "27" ;
+    skos:prefLabel "Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:health-sciences ;
+    skos:narrower asjc:2700 , asjc:2701 , asjc:2702 , asjc:2703 , asjc:2704 , asjc:2705 , asjc:2706 , asjc:2707 , asjc:2708 , asjc:2709 ,
+        asjc:2710 , asjc:2711 , asjc:2712 , asjc:2713 , asjc:2714 , asjc:2715 , asjc:2716 , asjc:2717 , asjc:2718 , asjc:2719 ,
+        asjc:2720 , asjc:2721 , asjc:2722 , asjc:2723 , asjc:2724 , asjc:2725 , asjc:2726 , asjc:2727 , asjc:2728 , asjc:2729 ,
+        asjc:2730 , asjc:2731 , asjc:2732 , asjc:2733 , asjc:2734 , asjc:2735 , asjc:2736 , asjc:2737 , asjc:2738 , asjc:2739 ,
+        asjc:2740 , asjc:2741 , asjc:2742 , asjc:2743 , asjc:2744 , asjc:2745 , asjc:2746 , asjc:2747 , asjc:2748 .
+
+asjc:NEUR a skos:Concept , rec:Subject ;
+    skos:notation "NEUR" , "28" ;
+    skos:prefLabel "Neuroscience"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:life-sciences ;
+    skos:narrower asjc:2800 , asjc:2801 , asjc:2802 , asjc:2803 , asjc:2804 , asjc:2805 , asjc:2806 , asjc:2807 , asjc:2808 , asjc:2809 .
+
+asjc:NURS a skos:Concept , rec:Subject ;
+    skos:notation "NURS" , "29" ;
+    skos:prefLabel "Nursing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:health-sciences ;
+    skos:narrower asjc:2900 , asjc:2901 , asjc:2902 , asjc:2903 , asjc:2904 , asjc:2905 , asjc:2906 , asjc:2907 , asjc:2908 , asjc:2909 ,
+        asjc:2910 , asjc:2911 , asjc:2912 , asjc:2913 , asjc:2914 , asjc:2915 , asjc:2916 , asjc:2917 , asjc:2918 , asjc:2919 ,
+        asjc:2920 , asjc:2921 , asjc:2922 , asjc:2923 .
+
+asjc:PHAR a skos:Concept , rec:Subject ;
+    skos:notation "PHAR" , "30" ;
+    skos:prefLabel "Pharmacology, Toxicology and Pharmaceutics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:life-sciences ;
+    skos:narrower asjc:3000 , asjc:3001 , asjc:3002 , asjc:3003 , asjc:3004 , asjc:3005 .
+
+asjc:PHYS a skos:Concept , rec:Subject ;
+    skos:notation "PHYS" , "31" ;
+    skos:prefLabel "Physics and Astronomy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:physical-sciences ;
+    skos:narrower asjc:3100 , asjc:3101 , asjc:3102 , asjc:3103 , asjc:3104 , asjc:3105 , asjc:3106 , asjc:3107 , asjc:3108 , asjc:3109 ,
+        asjc:3110 .
+
+asjc:PSYC a skos:Concept , rec:Subject ;
+    skos:notation "PSYC" , "32" ;
+    skos:prefLabel "Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:social-sciences-humanities ;
+    skos:narrower asjc:3200 , asjc:3201 , asjc:3202 , asjc:3203 , asjc:3204 , asjc:3205 , asjc:3206 , asjc:3207 .
+
+asjc:SOCI a skos:Concept , rec:Subject ;
+    skos:notation "SOCI" , "33" ;
+    skos:prefLabel "Social Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:social-sciences-humanities ;
+    skos:narrower asjc:3300 , asjc:3301 , asjc:3302 , asjc:3303 , asjc:3304 , asjc:3305 , asjc:3306 , asjc:3307 , asjc:3308 , asjc:3309 ,
+        asjc:3310 , asjc:3311 , asjc:3312 , asjc:3313 , asjc:3314 , asjc:3315 , asjc:3316 , asjc:3317 , asjc:3318 , asjc:3319 ,
+        asjc:3320 , asjc:3321 , asjc:3322 .
+
+asjc:VETE a skos:Concept , rec:Subject ;
+    skos:notation "VETE" , "34" ;
+    skos:prefLabel "Veterinary"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:health-sciences ;
+    skos:narrower asjc:3400 , asjc:3401 , asjc:3402 , asjc:3403 , asjc:3404 .
+
+asjc:DENT a skos:Concept , rec:Subject ;
+    skos:notation "DENT" , "35" ;
+    skos:prefLabel "Dentistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:health-sciences ;
+    skos:narrower asjc:3500 , asjc:3501 , asjc:3502 , asjc:3503 , asjc:3504 , asjc:3505 , asjc:3506 .
+
+asjc:HEAL a skos:Concept , rec:Subject ;
+    skos:notation "HEAL" , "36" ;
+    skos:prefLabel "Health Professions"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:health-sciences ;
+    skos:narrower asjc:3600 , asjc:3601 , asjc:3602 , asjc:3603 , asjc:3604 , asjc:3605 , asjc:3606 , asjc:3607 , asjc:3608 , asjc:3609 ,
+        asjc:3610 , asjc:3611 , asjc:3612 , asjc:3613 , asjc:3614 , asjc:3615 , asjc:3616 .
+
+#################################################################
+#    Subject categories (notation: ASJC code)
+#################################################################
+
+asjc:1000 a skos:Concept , rec:Subject ;
+    skos:notation "1000" ;
+    skos:prefLabel "Multidisciplinary"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MULT .
+
+asjc:1100 a skos:Concept , rec:Subject ;
+    skos:notation "1100" ;
+    skos:prefLabel "General Agricultural and Biological Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1101 a skos:Concept , rec:Subject ;
+    skos:notation "1101" ;
+    skos:prefLabel "Agricultural and Biological Sciences (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1102 a skos:Concept , rec:Subject ;
+    skos:notation "1102" ;
+    skos:prefLabel "Agronomy and Crop Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1103 a skos:Concept , rec:Subject ;
+    skos:notation "1103" ;
+    skos:prefLabel "Animal Science and Zoology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1104 a skos:Concept , rec:Subject ;
+    skos:notation "1104" ;
+    skos:prefLabel "Aquatic Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1105 a skos:Concept , rec:Subject ;
+    skos:notation "1105" ;
+    skos:prefLabel "Ecology, Evolution, Behavior and Systematics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1106 a skos:Concept , rec:Subject ;
+    skos:notation "1106" ;
+    skos:prefLabel "Food Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1107 a skos:Concept , rec:Subject ;
+    skos:notation "1107" ;
+    skos:prefLabel "Forestry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1108 a skos:Concept , rec:Subject ;
+    skos:notation "1108" ;
+    skos:prefLabel "Horticulture"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1109 a skos:Concept , rec:Subject ;
+    skos:notation "1109" ;
+    skos:prefLabel "Insect Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1110 a skos:Concept , rec:Subject ;
+    skos:notation "1110" ;
+    skos:prefLabel "Plant Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1111 a skos:Concept , rec:Subject ;
+    skos:notation "1111" ;
+    skos:prefLabel "Soil Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:AGRI .
+
+asjc:1200 a skos:Concept , rec:Subject ;
+    skos:notation "1200" ;
+    skos:prefLabel "General Arts and Humanities"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1201 a skos:Concept , rec:Subject ;
+    skos:notation "1201" ;
+    skos:prefLabel "Arts and Humanities (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1202 a skos:Concept , rec:Subject ;
+    skos:notation "1202" ;
+    skos:prefLabel "History"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1203 a skos:Concept , rec:Subject ;
+    skos:notation "1203" ;
+    skos:prefLabel "Language and Linguistics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1204 a skos:Concept , rec:Subject ;
+    skos:notation "1204" ;
+    skos:prefLabel "Archeology (arts and humanities)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1205 a skos:Concept , rec:Subject ;
+    skos:notation "1205" ;
+    skos:prefLabel "Classics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1206 a skos:Concept , rec:Subject ;
+    skos:notation "1206" ;
+    skos:prefLabel "Conservation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1207 a skos:Concept , rec:Subject ;
+    skos:notation "1207" ;
+    skos:prefLabel "History and Philosophy of Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1208 a skos:Concept , rec:Subject ;
+    skos:notation "1208" ;
+    skos:prefLabel "Literature and Literary Theory"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1209 a skos:Concept , rec:Subject ;
+    skos:notation "1209" ;
+    skos:prefLabel "Museology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1210 a skos:Concept , rec:Subject ;
+    skos:notation "1210" ;
+    skos:prefLabel "Music"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1211 a skos:Concept , rec:Subject ;
+    skos:notation "1211" ;
+    skos:prefLabel "Philosophy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1212 a skos:Concept , rec:Subject ;
+    skos:notation "1212" ;
+    skos:prefLabel "Religious Studies"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1213 a skos:Concept , rec:Subject ;
+    skos:notation "1213" ;
+    skos:prefLabel "Visual Arts and Performing Arts"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ARTS .
+
+asjc:1300 a skos:Concept , rec:Subject ;
+    skos:notation "1300" ;
+    skos:prefLabel "General Biochemistry, Genetics and Molecular Biology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1301 a skos:Concept , rec:Subject ;
+    skos:notation "1301" ;
+    skos:prefLabel "Biochemistry, Genetics and Molecular Biology (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1302 a skos:Concept , rec:Subject ;
+    skos:notation "1302" ;
+    skos:prefLabel "Aging"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1303 a skos:Concept , rec:Subject ;
+    skos:notation "1303" ;
+    skos:prefLabel "Biochemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1304 a skos:Concept , rec:Subject ;
+    skos:notation "1304" ;
+    skos:prefLabel "Biophysics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1305 a skos:Concept , rec:Subject ;
+    skos:notation "1305" ;
+    skos:prefLabel "Biotechnology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1306 a skos:Concept , rec:Subject ;
+    skos:notation "1306" ;
+    skos:prefLabel "Cancer Research"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1307 a skos:Concept , rec:Subject ;
+    skos:notation "1307" ;
+    skos:prefLabel "Cell Biology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1308 a skos:Concept , rec:Subject ;
+    skos:notation "1308" ;
+    skos:prefLabel "Clinical Biochemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1309 a skos:Concept , rec:Subject ;
+    skos:notation "1309" ;
+    skos:prefLabel "Developmental Biology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1310 a skos:Concept , rec:Subject ;
+    skos:notation "1310" ;
+    skos:prefLabel "Endocrinology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1311 a skos:Concept , rec:Subject ;
+    skos:notation "1311" ;
+    skos:prefLabel "Genetics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1312 a skos:Concept , rec:Subject ;
+    skos:notation "1312" ;
+    skos:prefLabel "Molecular Biology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1313 a skos:Concept , rec:Subject ;
+    skos:notation "1313" ;
+    skos:prefLabel "Molecular Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1314 a skos:Concept , rec:Subject ;
+    skos:notation "1314" ;
+    skos:prefLabel "Physiology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1315 a skos:Concept , rec:Subject ;
+    skos:notation "1315" ;
+    skos:prefLabel "Structural Biology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BIOC .
+
+asjc:1400 a skos:Concept , rec:Subject ;
+    skos:notation "1400" ;
+    skos:prefLabel "General Business, Management and Accounting"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1401 a skos:Concept , rec:Subject ;
+    skos:notation "1401" ;
+    skos:prefLabel "Business, Management and Accounting (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1402 a skos:Concept , rec:Subject ;
+    skos:notation "1402" ;
+    skos:prefLabel "Accounting"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1403 a skos:Concept , rec:Subject ;
+    skos:notation "1403" ;
+    skos:prefLabel "Business and International Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1404 a skos:Concept , rec:Subject ;
+    skos:notation "1404" ;
+    skos:prefLabel "Management Information Systems"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1405 a skos:Concept , rec:Subject ;
+    skos:notation "1405" ;
+    skos:prefLabel "Management of Technology and Innovation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1406 a skos:Concept , rec:Subject ;
+    skos:notation "1406" ;
+    skos:prefLabel "Marketing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1407 a skos:Concept , rec:Subject ;
+    skos:notation "1407" ;
+    skos:prefLabel "Organizational Behavior and Human Resource Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1408 a skos:Concept , rec:Subject ;
+    skos:notation "1408" ;
+    skos:prefLabel "Strategy and Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1409 a skos:Concept , rec:Subject ;
+    skos:notation "1409" ;
+    skos:prefLabel "Tourism, Leisure and Hospitality Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1410 a skos:Concept , rec:Subject ;
+    skos:notation "1410" ;
+    skos:prefLabel "Industrial Relations"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:BUSI .
+
+asjc:1500 a skos:Concept , rec:Subject ;
+    skos:notation "1500" ;
+    skos:prefLabel "General Chemical Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1501 a skos:Concept , rec:Subject ;
+    skos:notation "1501" ;
+    skos:prefLabel "Chemical Engineering (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1502 a skos:Concept , rec:Subject ;
+    skos:notation "1502" ;
+    skos:prefLabel "Bioengineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1503 a skos:Concept , rec:Subject ;
+    skos:notation "1503" ;
+    skos:prefLabel "Catalysis"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1504 a skos:Concept , rec:Subject ;
+    skos:notation "1504" ;
+    skos:prefLabel "Chemical Health and Safety"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1505 a skos:Concept , rec:Subject ;
+    skos:notation "1505" ;
+    skos:prefLabel "Colloid and Surface Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1506 a skos:Concept , rec:Subject ;
+    skos:notation "1506" ;
+    skos:prefLabel "Filtration and Separation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1507 a skos:Concept , rec:Subject ;
+    skos:notation "1507" ;
+    skos:prefLabel "Fluid Flow and Transfer Processes"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1508 a skos:Concept , rec:Subject ;
+    skos:notation "1508" ;
+    skos:prefLabel "Process Chemistry and Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CENG .
+
+asjc:1600 a skos:Concept , rec:Subject ;
+    skos:notation "1600" ;
+    skos:prefLabel "General Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1601 a skos:Concept , rec:Subject ;
+    skos:notation "1601" ;
+    skos:prefLabel "Chemistry (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1602 a skos:Concept , rec:Subject ;
+    skos:notation "1602" ;
+    skos:prefLabel "Analytical Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1603 a skos:Concept , rec:Subject ;
+    skos:notation "1603" ;
+    skos:prefLabel "Electrochemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1604 a skos:Concept , rec:Subject ;
+    skos:notation "1604" ;
+    skos:prefLabel "Inorganic Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1605 a skos:Concept , rec:Subject ;
+    skos:notation "1605" ;
+    skos:prefLabel "Organic Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1606 a skos:Concept , rec:Subject ;
+    skos:notation "1606" ;
+    skos:prefLabel "Physical and Theoretical Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1607 a skos:Concept , rec:Subject ;
+    skos:notation "1607" ;
+    skos:prefLabel "Spectroscopy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:CHEM .
+
+asjc:1700 a skos:Concept , rec:Subject ;
+    skos:notation "1700" ;
+    skos:prefLabel "General Computer Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1701 a skos:Concept , rec:Subject ;
+    skos:notation "1701" ;
+    skos:prefLabel "Computer Science (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1702 a skos:Concept , rec:Subject ;
+    skos:notation "1702" ;
+    skos:prefLabel "Artificial Intelligence"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1703 a skos:Concept , rec:Subject ;
+    skos:notation "1703" ;
+    skos:prefLabel "Computational Theory and Mathematics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1704 a skos:Concept , rec:Subject ;
+    skos:notation "1704" ;
+    skos:prefLabel "Computer Graphics and Computer-Aided Design"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1705 a skos:Concept , rec:Subject ;
+    skos:notation "1705" ;
+    skos:prefLabel "Computer Networks and Communications"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1706 a skos:Concept , rec:Subject ;
+    skos:notation "1706" ;
+    skos:prefLabel "Computer Science Applications"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1707 a skos:Concept , rec:Subject ;
+    skos:notation "1707" ;
+    skos:prefLabel "Computer Vision and Pattern Recognition"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1708 a skos:Concept , rec:Subject ;
+    skos:notation "1708" ;
+    skos:prefLabel "Hardware and Architecture"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1709 a skos:Concept , rec:Subject ;
+    skos:notation "1709" ;
+    skos:prefLabel "Human-Computer Interaction"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1710 a skos:Concept , rec:Subject ;
+    skos:notation "1710" ;
+    skos:prefLabel "Information Systems"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1711 a skos:Concept , rec:Subject ;
+    skos:notation "1711" ;
+    skos:prefLabel "Signal Processing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1712 a skos:Concept , rec:Subject ;
+    skos:notation "1712" ;
+    skos:prefLabel "Software"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:COMP .
+
+asjc:1800 a skos:Concept , rec:Subject ;
+    skos:notation "1800" ;
+    skos:prefLabel "General Decision Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DECI .
+
+asjc:1801 a skos:Concept , rec:Subject ;
+    skos:notation "1801" ;
+    skos:prefLabel "Decision Sciences (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DECI .
+
+asjc:1802 a skos:Concept , rec:Subject ;
+    skos:notation "1802" ;
+    skos:prefLabel "Information Systems and Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DECI .
+
+asjc:1803 a skos:Concept , rec:Subject ;
+    skos:notation "1803" ;
+    skos:prefLabel "Management Science and Operations Research"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DECI .
+
+asjc:1804 a skos:Concept , rec:Subject ;
+    skos:notation "1804" ;
+    skos:prefLabel "Statistics, Probability and Uncertainty"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DECI .
+
+asjc:1900 a skos:Concept , rec:Subject ;
+    skos:notation "1900" ;
+    skos:prefLabel "General Earth and Planetary Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1901 a skos:Concept , rec:Subject ;
+    skos:notation "1901" ;
+    skos:prefLabel "Earth and Planetary Sciences (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1902 a skos:Concept , rec:Subject ;
+    skos:notation "1902" ;
+    skos:prefLabel "Atmospheric Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1903 a skos:Concept , rec:Subject ;
+    skos:notation "1903" ;
+    skos:prefLabel "Computers in Earth Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1904 a skos:Concept , rec:Subject ;
+    skos:notation "1904" ;
+    skos:prefLabel "Earth-Surface Processes"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1905 a skos:Concept , rec:Subject ;
+    skos:notation "1905" ;
+    skos:prefLabel "Economic Geology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1906 a skos:Concept , rec:Subject ;
+    skos:notation "1906" ;
+    skos:prefLabel "Geochemistry and Petrology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1907 a skos:Concept , rec:Subject ;
+    skos:notation "1907" ;
+    skos:prefLabel "Geology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1908 a skos:Concept , rec:Subject ;
+    skos:notation "1908" ;
+    skos:prefLabel "Geophysics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1909 a skos:Concept , rec:Subject ;
+    skos:notation "1909" ;
+    skos:prefLabel "Geotechnical Engineering and Engineering Geology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1910 a skos:Concept , rec:Subject ;
+    skos:notation "1910" ;
+    skos:prefLabel "Oceanography"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1911 a skos:Concept , rec:Subject ;
+    skos:notation "1911" ;
+    skos:prefLabel "Paleontology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1912 a skos:Concept , rec:Subject ;
+    skos:notation "1912" ;
+    skos:prefLabel "Space and Planetary Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:1913 a skos:Concept , rec:Subject ;
+    skos:notation "1913" ;
+    skos:prefLabel "Stratigraphy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:EART .
+
+asjc:2000 a skos:Concept , rec:Subject ;
+    skos:notation "2000" ;
+    skos:prefLabel "General Economics, Econometrics and Finance"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ECON .
+
+asjc:2001 a skos:Concept , rec:Subject ;
+    skos:notation "2001" ;
+    skos:prefLabel "Economics, Econometrics and Finance (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ECON .
+
+asjc:2002 a skos:Concept , rec:Subject ;
+    skos:notation "2002" ;
+    skos:prefLabel "Economics and Econometrics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ECON .
+
+asjc:2003 a skos:Concept , rec:Subject ;
+    skos:notation "2003" ;
+    skos:prefLabel "Finance"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ECON .
+
+asjc:2100 a skos:Concept , rec:Subject ;
+    skos:notation "2100" ;
+    skos:prefLabel "General Energy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENER .
+
+asjc:2101 a skos:Concept , rec:Subject ;
+    skos:notation "2101" ;
+    skos:prefLabel "Energy (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENER .
+
+asjc:2102 a skos:Concept , rec:Subject ;
+    skos:notation "2102" ;
+    skos:prefLabel "Energy Engineering and Power Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENER .
+
+asjc:2103 a skos:Concept , rec:Subject ;
+    skos:notation "2103" ;
+    skos:prefLabel "Fuel Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENER .
+
+asjc:2104 a skos:Concept , rec:Subject ;
+    skos:notation "2104" ;
+    skos:prefLabel "Nuclear Energy and Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENER .
+
+asjc:2105 a skos:Concept , rec:Subject ;
+    skos:notation "2105" ;
+    skos:prefLabel "Renewable Energy, Sustainability and the Environment"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENER .
+
+asjc:2200 a skos:Concept , rec:Subject ;
+    skos:notation "2200" ;
+    skos:prefLabel "General Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2201 a skos:Concept , rec:Subject ;
+    skos:notation "2201" ;
+    skos:prefLabel "Engineering (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2202 a skos:Concept , rec:Subject ;
+    skos:notation "2202" ;
+    skos:prefLabel "Aerospace Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2203 a skos:Concept , rec:Subject ;
+    skos:notation "2203" ;
+    skos:prefLabel "Automotive Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2204 a skos:Concept , rec:Subject ;
+    skos:notation "2204" ;
+    skos:prefLabel "Biomedical Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2205 a skos:Concept , rec:Subject ;
+    skos:notation "2205" ;
+    skos:prefLabel "Civil and Structural Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2206 a skos:Concept , rec:Subject ;
+    skos:notation "2206" ;
+    skos:prefLabel "Computational Mechanics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2207 a skos:Concept , rec:Subject ;
+    skos:notation "2207" ;
+    skos:prefLabel "Control and Systems Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2208 a skos:Concept , rec:Subject ;
+    skos:notation "2208" ;
+    skos:prefLabel "Electrical and Electronic Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2209 a skos:Concept , rec:Subject ;
+    skos:notation "2209" ;
+    skos:prefLabel "Industrial and Manufacturing Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2210 a skos:Concept , rec:Subject ;
+    skos:notation "2210" ;
+    skos:prefLabel "Mechanical Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2211 a skos:Concept , rec:Subject ;
+    skos:notation "2211" ;
+    skos:prefLabel "Mechanics of Materials"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2212 a skos:Concept , rec:Subject ;
+    skos:notation "2212" ;
+    skos:prefLabel "Ocean Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2213 a skos:Concept , rec:Subject ;
+    skos:notation "2213" ;
+    skos:prefLabel "Safety, Risk, Reliability and Quality"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2214 a skos:Concept , rec:Subject ;
+    skos:notation "2214" ;
+    skos:prefLabel "Media Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2215 a skos:Concept , rec:Subject ;
+    skos:notation "2215" ;
+    skos:prefLabel "Building and Construction"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2216 a skos:Concept , rec:Subject ;
+    skos:notation "2216" ;
+    skos:prefLabel "Architecture"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENGI .
+
+asjc:2300 a skos:Concept , rec:Subject ;
+    skos:notation "2300" ;
+    skos:prefLabel "General Environmental Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2301 a skos:Concept , rec:Subject ;
+    skos:notation "2301" ;
+    skos:prefLabel "Environmental Science (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2302 a skos:Concept , rec:Subject ;
+    skos:notation "2302" ;
+    skos:prefLabel "Ecological Modeling"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2303 a skos:Concept , rec:Subject ;
+    skos:notation "2303" ;
+    skos:prefLabel "Ecology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2304 a skos:Concept , rec:Subject ;
+    skos:notation "2304" ;
+    skos:prefLabel "Environmental Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2305 a skos:Concept , rec:Subject ;
+    skos:notation "2305" ;
+    skos:prefLabel "Environmental Engineering"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2306 a skos:Concept , rec:Subject ;
+    skos:notation "2306" ;
+    skos:prefLabel "Global and Planetary Change"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2307 a skos:Concept , rec:Subject ;
+    skos:notation "2307" ;
+    skos:prefLabel "Health, Toxicology and Mutagenesis"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2308 a skos:Concept , rec:Subject ;
+    skos:notation "2308" ;
+    skos:prefLabel "Management, Monitoring, Policy and Law"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2309 a skos:Concept , rec:Subject ;
+    skos:notation "2309" ;
+    skos:prefLabel "Nature and Landscape Conservation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2310 a skos:Concept , rec:Subject ;
+    skos:notation "2310" ;
+    skos:prefLabel "Pollution"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2311 a skos:Concept , rec:Subject ;
+    skos:notation "2311" ;
+    skos:prefLabel "Waste Management and Disposal"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2312 a skos:Concept , rec:Subject ;
+    skos:notation "2312" ;
+    skos:prefLabel "Water Science and Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:ENVI .
+
+asjc:2400 a skos:Concept , rec:Subject ;
+    skos:notation "2400" ;
+    skos:prefLabel "General Immunology and Microbiology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2401 a skos:Concept , rec:Subject ;
+    skos:notation "2401" ;
+    skos:prefLabel "Immunology and Microbiology (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2402 a skos:Concept , rec:Subject ;
+    skos:notation "2402" ;
+    skos:prefLabel "Applied Microbiology and Biotechnology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2403 a skos:Concept , rec:Subject ;
+    skos:notation "2403" ;
+    skos:prefLabel "Immunology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2404 a skos:Concept , rec:Subject ;
+    skos:notation "2404" ;
+    skos:prefLabel "Microbiology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2405 a skos:Concept , rec:Subject ;
+    skos:notation "2405" ;
+    skos:prefLabel "Parasitology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2406 a skos:Concept , rec:Subject ;
+    skos:notation "2406" ;
+    skos:prefLabel "Virology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:IMMU .
+
+asjc:2500 a skos:Concept , rec:Subject ;
+    skos:notation "2500" ;
+    skos:prefLabel "General Materials Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2501 a skos:Concept , rec:Subject ;
+    skos:notation "2501" ;
+    skos:prefLabel "Materials Science (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2502 a skos:Concept , rec:Subject ;
+    skos:notation "2502" ;
+    skos:prefLabel "Biomaterials"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2503 a skos:Concept , rec:Subject ;
+    skos:notation "2503" ;
+    skos:prefLabel "Ceramics and Composites"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2504 a skos:Concept , rec:Subject ;
+    skos:notation "2504" ;
+    skos:prefLabel "Electronic, Optical and Magnetic Materials"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2505 a skos:Concept , rec:Subject ;
+    skos:notation "2505" ;
+    skos:prefLabel "Materials Chemistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2506 a skos:Concept , rec:Subject ;
+    skos:notation "2506" ;
+    skos:prefLabel "Metals and Alloys"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2507 a skos:Concept , rec:Subject ;
+    skos:notation "2507" ;
+    skos:prefLabel "Polymers and Plastics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2508 a skos:Concept , rec:Subject ;
+    skos:notation "2508" ;
+    skos:prefLabel "Surfaces, Coatings and Films"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATE .
+
+asjc:2600 a skos:Concept , rec:Subject ;
+    skos:notation "2600" ;
+    skos:prefLabel "General Mathematics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2601 a skos:Concept , rec:Subject ;
+    skos:notation "2601" ;
+    skos:prefLabel "Mathematics (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2602 a skos:Concept , rec:Subject ;
+    skos:notation "2602" ;
+    skos:prefLabel "Algebra and Number Theory"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2603 a skos:Concept , rec:Subject ;
+    skos:notation "2603" ;
+    skos:prefLabel "Analysis"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2604 a skos:Concept , rec:Subject ;
+    skos:notation "2604" ;
+    skos:prefLabel "Applied Mathematics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2605 a skos:Concept , rec:Subject ;
+    skos:notation "2605" ;
+    skos:prefLabel "Computational Mathematics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2606 a skos:Concept , rec:Subject ;
+    skos:notation "2606" ;
+    skos:prefLabel "Control and Optimization"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2607 a skos:Concept , rec:Subject ;
+    skos:notation "2607" ;
+    skos:prefLabel "Discrete Mathematics and Combinatorics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2608 a skos:Concept , rec:Subject ;
+    skos:notation "2608" ;
+    skos:prefLabel "Geometry and Topology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2609 a skos:Concept , rec:Subject ;
+    skos:notation "2609" ;
+    skos:prefLabel "Logic"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2610 a skos:Concept , rec:Subject ;
+    skos:notation "2610" ;
+    skos:prefLabel "Mathematical Physics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2611 a skos:Concept , rec:Subject ;
+    skos:notation "2611" ;
+    skos:prefLabel "Modeling and Simulation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2612 a skos:Concept , rec:Subject ;
+    skos:notation "2612" ;
+    skos:prefLabel "Numerical Analysis"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2613 a skos:Concept , rec:Subject ;
+    skos:notation "2613" ;
+    skos:prefLabel "Statistics and Probability"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2614 a skos:Concept , rec:Subject ;
+    skos:notation "2614" ;
+    skos:prefLabel "Theoretical Computer Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MATH .
+
+asjc:2700 a skos:Concept , rec:Subject ;
+    skos:notation "2700" ;
+    skos:prefLabel "General Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2701 a skos:Concept , rec:Subject ;
+    skos:notation "2701" ;
+    skos:prefLabel "Medicine (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2702 a skos:Concept , rec:Subject ;
+    skos:notation "2702" ;
+    skos:prefLabel "Anatomy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2703 a skos:Concept , rec:Subject ;
+    skos:notation "2703" ;
+    skos:prefLabel "Anesthesiology and Pain Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2704 a skos:Concept , rec:Subject ;
+    skos:notation "2704" ;
+    skos:prefLabel "Biochemistry (medical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2705 a skos:Concept , rec:Subject ;
+    skos:notation "2705" ;
+    skos:prefLabel "Cardiology and Cardiovascular Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2706 a skos:Concept , rec:Subject ;
+    skos:notation "2706" ;
+    skos:prefLabel "Critical Care and Intensive Care Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2707 a skos:Concept , rec:Subject ;
+    skos:notation "2707" ;
+    skos:prefLabel "Complementary and Alternative Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2708 a skos:Concept , rec:Subject ;
+    skos:notation "2708" ;
+    skos:prefLabel "Dermatology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2709 a skos:Concept , rec:Subject ;
+    skos:notation "2709" ;
+    skos:prefLabel "Drug Guides"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2710 a skos:Concept , rec:Subject ;
+    skos:notation "2710" ;
+    skos:prefLabel "Embryology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2711 a skos:Concept , rec:Subject ;
+    skos:notation "2711" ;
+    skos:prefLabel "Emergency Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2712 a skos:Concept , rec:Subject ;
+    skos:notation "2712" ;
+    skos:prefLabel "Endocrinology, Diabetes and Metabolism"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2713 a skos:Concept , rec:Subject ;
+    skos:notation "2713" ;
+    skos:prefLabel "Epidemiology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2714 a skos:Concept , rec:Subject ;
+    skos:notation "2714" ;
+    skos:prefLabel "Family Practice"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2715 a skos:Concept , rec:Subject ;
+    skos:notation "2715" ;
+    skos:prefLabel "Gastroenterology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2716 a skos:Concept , rec:Subject ;
+    skos:notation "2716" ;
+    skos:prefLabel "Genetics (clinical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2717 a skos:Concept , rec:Subject ;
+    skos:notation "2717" ;
+    skos:prefLabel "Geriatrics and Gerontology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2718 a skos:Concept , rec:Subject ;
+    skos:notation "2718" ;
+    skos:prefLabel "Health Informatics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2719 a skos:Concept , rec:Subject ;
+    skos:notation "2719" ;
+    skos:prefLabel "Health Policy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2720 a skos:Concept , rec:Subject ;
+    skos:notation "2720" ;
+    skos:prefLabel "Hematology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2721 a skos:Concept , rec:Subject ;
+    skos:notation "2721" ;
+    skos:prefLabel "Hepatology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2722 a skos:Concept , rec:Subject ;
+    skos:notation "2722" ;
+    skos:prefLabel "Histology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2723 a skos:Concept , rec:Subject ;
+    skos:notation "2723" ;
+    skos:prefLabel "Immunology and Allergy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2724 a skos:Concept , rec:Subject ;
+    skos:notation "2724" ;
+    skos:prefLabel "Internal Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2725 a skos:Concept , rec:Subject ;
+    skos:notation "2725" ;
+    skos:prefLabel "Infectious Diseases"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2726 a skos:Concept , rec:Subject ;
+    skos:notation "2726" ;
+    skos:prefLabel "Microbiology (medical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2727 a skos:Concept , rec:Subject ;
+    skos:notation "2727" ;
+    skos:prefLabel "Nephrology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2728 a skos:Concept , rec:Subject ;
+    skos:notation "2728" ;
+    skos:prefLabel "Neurology (clinical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2729 a skos:Concept , rec:Subject ;
+    skos:notation "2729" ;
+    skos:prefLabel "Obstetrics and Gynecology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2730 a skos:Concept , rec:Subject ;
+    skos:notation "2730" ;
+    skos:prefLabel "Oncology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2731 a skos:Concept , rec:Subject ;
+    skos:notation "2731" ;
+    skos:prefLabel "Ophthalmology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2732 a skos:Concept , rec:Subject ;
+    skos:notation "2732" ;
+    skos:prefLabel "Orthopedics and Sports Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2733 a skos:Concept , rec:Subject ;
+    skos:notation "2733" ;
+    skos:prefLabel "Otorhinolaryngology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2734 a skos:Concept , rec:Subject ;
+    skos:notation "2734" ;
+    skos:prefLabel "Pathology and Forensic Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2735 a skos:Concept , rec:Subject ;
+    skos:notation "2735" ;
+    skos:prefLabel "Pediatrics, Perinatology and Child Health"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2736 a skos:Concept , rec:Subject ;
+    skos:notation "2736" ;
+    skos:prefLabel "Pharmacology (medical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2737 a skos:Concept , rec:Subject ;
+    skos:notation "2737" ;
+    skos:prefLabel "Physiology (medical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2738 a skos:Concept , rec:Subject ;
+    skos:notation "2738" ;
+    skos:prefLabel "Psychiatry and Mental Health"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2739 a skos:Concept , rec:Subject ;
+    skos:notation "2739" ;
+    skos:prefLabel "Public Health, Environmental and Occupational Health"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2740 a skos:Concept , rec:Subject ;
+    skos:notation "2740" ;
+    skos:prefLabel "Pulmonary and Respiratory Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2741 a skos:Concept , rec:Subject ;
+    skos:notation "2741" ;
+    skos:prefLabel "Radiology, Nuclear Medicine and Imaging"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2742 a skos:Concept , rec:Subject ;
+    skos:notation "2742" ;
+    skos:prefLabel "Rehabilitation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2743 a skos:Concept , rec:Subject ;
+    skos:notation "2743" ;
+    skos:prefLabel "Reproductive Medicine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2744 a skos:Concept , rec:Subject ;
+    skos:notation "2744" ;
+    skos:prefLabel "Reviews and References (medical)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2745 a skos:Concept , rec:Subject ;
+    skos:notation "2745" ;
+    skos:prefLabel "Rheumatology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2746 a skos:Concept , rec:Subject ;
+    skos:notation "2746" ;
+    skos:prefLabel "Surgery"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2747 a skos:Concept , rec:Subject ;
+    skos:notation "2747" ;
+    skos:prefLabel "Transplantation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2748 a skos:Concept , rec:Subject ;
+    skos:notation "2748" ;
+    skos:prefLabel "Urology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:MEDI .
+
+asjc:2800 a skos:Concept , rec:Subject ;
+    skos:notation "2800" ;
+    skos:prefLabel "General Neuroscience"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2801 a skos:Concept , rec:Subject ;
+    skos:notation "2801" ;
+    skos:prefLabel "Neuroscience (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2802 a skos:Concept , rec:Subject ;
+    skos:notation "2802" ;
+    skos:prefLabel "Behavioral Neuroscience"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2803 a skos:Concept , rec:Subject ;
+    skos:notation "2803" ;
+    skos:prefLabel "Biological Psychiatry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2804 a skos:Concept , rec:Subject ;
+    skos:notation "2804" ;
+    skos:prefLabel "Cellular and Molecular Neuroscience"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2805 a skos:Concept , rec:Subject ;
+    skos:notation "2805" ;
+    skos:prefLabel "Cognitive Neuroscience"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2806 a skos:Concept , rec:Subject ;
+    skos:notation "2806" ;
+    skos:prefLabel "Developmental Neuroscience"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2807 a skos:Concept , rec:Subject ;
+    skos:notation "2807" ;
+    skos:prefLabel "Endocrine and Autonomic Systems"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2808 a skos:Concept , rec:Subject ;
+    skos:notation "2808" ;
+    skos:prefLabel "Neurology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2809 a skos:Concept , rec:Subject ;
+    skos:notation "2809" ;
+    skos:prefLabel "Sensory Systems"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NEUR .
+
+asjc:2900 a skos:Concept , rec:Subject ;
+    skos:notation "2900" ;
+    skos:prefLabel "General Nursing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2901 a skos:Concept , rec:Subject ;
+    skos:notation "2901" ;
+    skos:prefLabel "Nursing (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2902 a skos:Concept , rec:Subject ;
+    skos:notation "2902" ;
+    skos:prefLabel "Advanced and Specialized Nursing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2903 a skos:Concept , rec:Subject ;
+    skos:notation "2903" ;
+    skos:prefLabel "Assessment and Diagnosis"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2904 a skos:Concept , rec:Subject ;
+    skos:notation "2904" ;
+    skos:prefLabel "Care Planning"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2905 a skos:Concept , rec:Subject ;
+    skos:notation "2905" ;
+    skos:prefLabel "Community and Home Care"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2906 a skos:Concept , rec:Subject ;
+    skos:notation "2906" ;
+    skos:prefLabel "Critical Care Nursing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2907 a skos:Concept , rec:Subject ;
+    skos:notation "2907" ;
+    skos:prefLabel "Emergency Nursing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2908 a skos:Concept , rec:Subject ;
+    skos:notation "2908" ;
+    skos:prefLabel "Fundamentals and Skills"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2909 a skos:Concept , rec:Subject ;
+    skos:notation "2909" ;
+    skos:prefLabel "Gerontology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2910 a skos:Concept , rec:Subject ;
+    skos:notation "2910" ;
+    skos:prefLabel "Issues, Ethics and Legal Aspects"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2911 a skos:Concept , rec:Subject ;
+    skos:notation "2911" ;
+    skos:prefLabel "Leadership and Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2912 a skos:Concept , rec:Subject ;
+    skos:notation "2912" ;
+    skos:prefLabel "LPN and LVN"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2913 a skos:Concept , rec:Subject ;
+    skos:notation "2913" ;
+    skos:prefLabel "Maternity and Midwifery"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2914 a skos:Concept , rec:Subject ;
+    skos:notation "2914" ;
+    skos:prefLabel "Medical and Surgical Nursing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2915 a skos:Concept , rec:Subject ;
+    skos:notation "2915" ;
+    skos:prefLabel "Nurse Assisting"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2916 a skos:Concept , rec:Subject ;
+    skos:notation "2916" ;
+    skos:prefLabel "Nutrition and Dietetics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2917 a skos:Concept , rec:Subject ;
+    skos:notation "2917" ;
+    skos:prefLabel "Oncology (nursing)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2918 a skos:Concept , rec:Subject ;
+    skos:notation "2918" ;
+    skos:prefLabel "Pathophysiology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2919 a skos:Concept , rec:Subject ;
+    skos:notation "2919" ;
+    skos:prefLabel "Pediatrics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2920 a skos:Concept , rec:Subject ;
+    skos:notation "2920" ;
+    skos:prefLabel "Pharmacology (nursing)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2921 a skos:Concept , rec:Subject ;
+    skos:notation "2921" ;
+    skos:prefLabel "Psychiatric Mental Health"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2922 a skos:Concept , rec:Subject ;
+    skos:notation "2922" ;
+    skos:prefLabel "Research and Theory"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:2923 a skos:Concept , rec:Subject ;
+    skos:notation "2923" ;
+    skos:prefLabel "Review and Exam Preparation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:NURS .
+
+asjc:3000 a skos:Concept , rec:Subject ;
+    skos:notation "3000" ;
+    skos:prefLabel "General Pharmacology, Toxicology and Pharmaceutics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHAR .
+
+asjc:3001 a skos:Concept , rec:Subject ;
+    skos:notation "3001" ;
+    skos:prefLabel "Pharmacology, Toxicology and Pharmaceutics (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHAR .
+
+asjc:3002 a skos:Concept , rec:Subject ;
+    skos:notation "3002" ;
+    skos:prefLabel "Drug Discovery"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHAR .
+
+asjc:3003 a skos:Concept , rec:Subject ;
+    skos:notation "3003" ;
+    skos:prefLabel "Pharmaceutical Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHAR .
+
+asjc:3004 a skos:Concept , rec:Subject ;
+    skos:notation "3004" ;
+    skos:prefLabel "Pharmacology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHAR .
+
+asjc:3005 a skos:Concept , rec:Subject ;
+    skos:notation "3005" ;
+    skos:prefLabel "Toxicology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHAR .
+
+asjc:3100 a skos:Concept , rec:Subject ;
+    skos:notation "3100" ;
+    skos:prefLabel "General Physics and Astronomy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3101 a skos:Concept , rec:Subject ;
+    skos:notation "3101" ;
+    skos:prefLabel "Physics and Astronomy (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3102 a skos:Concept , rec:Subject ;
+    skos:notation "3102" ;
+    skos:prefLabel "Acoustics and Ultrasonics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3103 a skos:Concept , rec:Subject ;
+    skos:notation "3103" ;
+    skos:prefLabel "Astronomy and Astrophysics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3104 a skos:Concept , rec:Subject ;
+    skos:notation "3104" ;
+    skos:prefLabel "Condensed Matter Physics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3105 a skos:Concept , rec:Subject ;
+    skos:notation "3105" ;
+    skos:prefLabel "Instrumentation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3106 a skos:Concept , rec:Subject ;
+    skos:notation "3106" ;
+    skos:prefLabel "Nuclear and High Energy Physics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3107 a skos:Concept , rec:Subject ;
+    skos:notation "3107" ;
+    skos:prefLabel "Atomic and Molecular Physics, and Optics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3108 a skos:Concept , rec:Subject ;
+    skos:notation "3108" ;
+    skos:prefLabel "Radiation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3109 a skos:Concept , rec:Subject ;
+    skos:notation "3109" ;
+    skos:prefLabel "Statistical and Nonlinear Physics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3110 a skos:Concept , rec:Subject ;
+    skos:notation "3110" ;
+    skos:prefLabel "Surfaces and Interfaces"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PHYS .
+
+asjc:3200 a skos:Concept , rec:Subject ;
+    skos:notation "3200" ;
+    skos:prefLabel "General Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3201 a skos:Concept , rec:Subject ;
+    skos:notation "3201" ;
+    skos:prefLabel "Psychology (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3202 a skos:Concept , rec:Subject ;
+    skos:notation "3202" ;
+    skos:prefLabel "Applied Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3203 a skos:Concept , rec:Subject ;
+    skos:notation "3203" ;
+    skos:prefLabel "Clinical Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3204 a skos:Concept , rec:Subject ;
+    skos:notation "3204" ;
+    skos:prefLabel "Developmental and Educational Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3205 a skos:Concept , rec:Subject ;
+    skos:notation "3205" ;
+    skos:prefLabel "Experimental and Cognitive Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3206 a skos:Concept , rec:Subject ;
+    skos:notation "3206" ;
+    skos:prefLabel "Neuropsychology and Physiological Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3207 a skos:Concept , rec:Subject ;
+    skos:notation "3207" ;
+    skos:prefLabel "Social Psychology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:PSYC .
+
+asjc:3300 a skos:Concept , rec:Subject ;
+    skos:notation "3300" ;
+    skos:prefLabel "General Social Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3301 a skos:Concept , rec:Subject ;
+    skos:notation "3301" ;
+    skos:prefLabel "Social Sciences (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3302 a skos:Concept , rec:Subject ;
+    skos:notation "3302" ;
+    skos:prefLabel "Archeology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3303 a skos:Concept , rec:Subject ;
+    skos:notation "3303" ;
+    skos:prefLabel "Development"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3304 a skos:Concept , rec:Subject ;
+    skos:notation "3304" ;
+    skos:prefLabel "Education"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3305 a skos:Concept , rec:Subject ;
+    skos:notation "3305" ;
+    skos:prefLabel "Geography, Planning and Development"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3306 a skos:Concept , rec:Subject ;
+    skos:notation "3306" ;
+    skos:prefLabel "Health (social science)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3307 a skos:Concept , rec:Subject ;
+    skos:notation "3307" ;
+    skos:prefLabel "Human Factors and Ergonomics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3308 a skos:Concept , rec:Subject ;
+    skos:notation "3308" ;
+    skos:prefLabel "Law"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3309 a skos:Concept , rec:Subject ;
+    skos:notation "3309" ;
+    skos:prefLabel "Library and Information Sciences"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3310 a skos:Concept , rec:Subject ;
+    skos:notation "3310" ;
+    skos:prefLabel "Linguistics and Language"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3311 a skos:Concept , rec:Subject ;
+    skos:notation "3311" ;
+    skos:prefLabel "Safety Research"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3312 a skos:Concept , rec:Subject ;
+    skos:notation "3312" ;
+    skos:prefLabel "Sociology and Political Science"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3313 a skos:Concept , rec:Subject ;
+    skos:notation "3313" ;
+    skos:prefLabel "Transportation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3314 a skos:Concept , rec:Subject ;
+    skos:notation "3314" ;
+    skos:prefLabel "Anthropology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3315 a skos:Concept , rec:Subject ;
+    skos:notation "3315" ;
+    skos:prefLabel "Communication"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3316 a skos:Concept , rec:Subject ;
+    skos:notation "3316" ;
+    skos:prefLabel "Cultural Studies"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3317 a skos:Concept , rec:Subject ;
+    skos:notation "3317" ;
+    skos:prefLabel "Demography"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3318 a skos:Concept , rec:Subject ;
+    skos:notation "3318" ;
+    skos:prefLabel "Gender Studies"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3319 a skos:Concept , rec:Subject ;
+    skos:notation "3319" ;
+    skos:prefLabel "Life-span and Life-course Studies"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3320 a skos:Concept , rec:Subject ;
+    skos:notation "3320" ;
+    skos:prefLabel "Political Science and International Relations"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3321 a skos:Concept , rec:Subject ;
+    skos:notation "3321" ;
+    skos:prefLabel "Public Administration"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3322 a skos:Concept , rec:Subject ;
+    skos:notation "3322" ;
+    skos:prefLabel "Urban Studies"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:SOCI .
+
+asjc:3400 a skos:Concept , rec:Subject ;
+    skos:notation "3400" ;
+    skos:prefLabel "General Veterinary"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:VETE .
+
+asjc:3401 a skos:Concept , rec:Subject ;
+    skos:notation "3401" ;
+    skos:prefLabel "Veterinary (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:VETE .
+
+asjc:3402 a skos:Concept , rec:Subject ;
+    skos:notation "3402" ;
+    skos:prefLabel "Equine"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:VETE .
+
+asjc:3403 a skos:Concept , rec:Subject ;
+    skos:notation "3403" ;
+    skos:prefLabel "Food Animals"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:VETE .
+
+asjc:3404 a skos:Concept , rec:Subject ;
+    skos:notation "3404" ;
+    skos:prefLabel "Small Animals"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:VETE .
+
+asjc:3500 a skos:Concept , rec:Subject ;
+    skos:notation "3500" ;
+    skos:prefLabel "General Dentistry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3501 a skos:Concept , rec:Subject ;
+    skos:notation "3501" ;
+    skos:prefLabel "Dentistry (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3502 a skos:Concept , rec:Subject ;
+    skos:notation "3502" ;
+    skos:prefLabel "Dental Assisting"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3503 a skos:Concept , rec:Subject ;
+    skos:notation "3503" ;
+    skos:prefLabel "Dental Hygiene"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3504 a skos:Concept , rec:Subject ;
+    skos:notation "3504" ;
+    skos:prefLabel "Oral Surgery"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3505 a skos:Concept , rec:Subject ;
+    skos:notation "3505" ;
+    skos:prefLabel "Orthodontics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3506 a skos:Concept , rec:Subject ;
+    skos:notation "3506" ;
+    skos:prefLabel "Periodontics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:DENT .
+
+asjc:3600 a skos:Concept , rec:Subject ;
+    skos:notation "3600" ;
+    skos:prefLabel "General Health Professions"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3601 a skos:Concept , rec:Subject ;
+    skos:notation "3601" ;
+    skos:prefLabel "Health Professions (miscellaneous)"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3602 a skos:Concept , rec:Subject ;
+    skos:notation "3602" ;
+    skos:prefLabel "Chiropractics"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3603 a skos:Concept , rec:Subject ;
+    skos:notation "3603" ;
+    skos:prefLabel "Complementary and Manual Therapy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3604 a skos:Concept , rec:Subject ;
+    skos:notation "3604" ;
+    skos:prefLabel "Emergency Medical Services"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3605 a skos:Concept , rec:Subject ;
+    skos:notation "3605" ;
+    skos:prefLabel "Health Information Management"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3606 a skos:Concept , rec:Subject ;
+    skos:notation "3606" ;
+    skos:prefLabel "Medical Assisting and Transcription"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3607 a skos:Concept , rec:Subject ;
+    skos:notation "3607" ;
+    skos:prefLabel "Medical Laboratory Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3608 a skos:Concept , rec:Subject ;
+    skos:notation "3608" ;
+    skos:prefLabel "Medical Terminology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3609 a skos:Concept , rec:Subject ;
+    skos:notation "3609" ;
+    skos:prefLabel "Occupational Therapy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3610 a skos:Concept , rec:Subject ;
+    skos:notation "3610" ;
+    skos:prefLabel "Optometry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3611 a skos:Concept , rec:Subject ;
+    skos:notation "3611" ;
+    skos:prefLabel "Pharmacy"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3612 a skos:Concept , rec:Subject ;
+    skos:notation "3612" ;
+    skos:prefLabel "Physical Therapy, Sports Therapy and Rehabilitation"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3613 a skos:Concept , rec:Subject ;
+    skos:notation "3613" ;
+    skos:prefLabel "Podiatry"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3614 a skos:Concept , rec:Subject ;
+    skos:notation "3614" ;
+    skos:prefLabel "Radiological and Ultrasound Technology"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3615 a skos:Concept , rec:Subject ;
+    skos:notation "3615" ;
+    skos:prefLabel "Respiratory Care"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .
+
+asjc:3616 a skos:Concept , rec:Subject ;
+    skos:notation "3616" ;
+    skos:prefLabel "Speech and Hearing"@en ;
+    skos:inScheme vocab:asjc ;
+    skos:broader asjc:HEAL .

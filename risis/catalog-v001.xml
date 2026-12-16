@@ -11,6 +11,7 @@
     <uri id="academic-disciplines" name="https://w3id.org/fossr/vocab/academic-disciplines" uri="academics-disciplines-vocabularies.ttl"/>
     <uri id="academics-position-types" name="https://w3id.org/fossr/vocab/academics" uri="academics-position-types-vocabularies.ttl"/>
     <uri id="academics-organizations" name="https://w3id.org/fossr/vocab/academics-organizations" uri="academics-vocabularies.ttl"/>
+    <uri id="asjc" name="https://w3id.org/fossr/vocab/asjc" uri="bibliographic-records-asjc-vocabularies.ttl"/>
     <uri id="identifiers" name="https://w3id.org/fossr/onto/identifiers" uri="identifiers.ttl"/>
     <uri id="identifier-schemes" name="https://w3id.org/fossr/vocab/identifier-schemes" uri="identifiers-vocabularies.ttl"/>
     <uri id="alignments" name="https://w3id.org/fossr/onto/alignments" uri="alignments.ttl"/>

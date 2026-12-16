@@ -16,11 +16,12 @@
 
 <https://w3id.org/fossr/onto/bibliographic-records> a owl:Ontology ;
     rdfs:label "FOSSR Bibliographic records module"@en ;
-    rdfs:comment "Record-level module: records of publications, author profiles, organization profiles and venues as described by bibliographic data sources (e.g. Scopus, Web of Science). Every record states what its source says; records are linked to real-world entities (documents, scholars, organizations) through rec:describes and its inverse rec:isDescribedBy. Controlled vocabularies (document types, source types) are in a separate file (bibliographic-records-vocabularies.ttl); the alignments to DOLCE are in alignments.ttl."@en ;
+    rdfs:comment "Record-level module: records of publications, author profiles, organization profiles and venues as described by bibliographic data sources (e.g. Scopus, Web of Science). Every record states what its source says; records are linked to real-world entities (documents, scholars, organizations) through rec:describes and its inverse rec:isDescribedBy. Controlled vocabularies are in separate files: Scopus document and source types (bibliographic-records-vocabularies.ttl) and the ASJC subject classification (bibliographic-records-asjc-vocabularies.ttl); the alignments to DOLCE are in alignments.ttl."@en ;
     dct:creator <https://orcid.org/0000-0001-6577-5606> ;
     dct:publisher agent:fossr , agent:istc-cnr ;
-    owl:versionInfo "0.12 (2026-12-15), generated from bibliographic-records.graphml (formerly the publications module, prefix pub:)" ;
-    owl:imports <https://w3id.org/fossr/vocab/bibliographic-records> .
+    owl:versionInfo "0.14 (2026-12-16), generated from bibliographic-records.graphml (formerly the publications module, prefix pub:)" ;
+    owl:imports <https://w3id.org/fossr/vocab/bibliographic-records> ,
+                <https://w3id.org/fossr/vocab/asjc> .
 
 
 #################################################################
@@ -55,6 +56,15 @@ rec:Record a owl:Class ;
     rdfs:label "Record"@en ;
     rdfs:comment "A record describing an entity (a publication, an author, an organization, a venue) as stated by a specific data source, e.g. a Scopus or Web of Science record. Records of different sources describing the same real-world entity are linked by rec:hasAlias."@en ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty rec:extractedFrom ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass rec:Datasource ] .
+
+rec:CitationRecord a owl:Class ;
+    rdfs:subClassOf rec:Record ;
+    rdfs:label "Citation record"@en ;
+    rdfs:comment "A record of the citations received by a publication according to a data source at retrieval time (rec:retrievedAt): the total (rec:citedByCount) and, when available, the counts per year (rec:hasYearlyCitationCount). Linked to the publication record with rec:isCitationRecordOf. From Scopus, both the citedby-count of an article record (total only, at the request time of the article record) and a citation overview export (total and counts per year) give a citation record. Later retrievals give new citation records, so that the counts can be followed over time."@en .
+
+rec:YearlyCitationCount a owl:Class ;
+    rdfs:label "Yearly citation count"@en ;
+    rdfs:comment "The number of citations received by a publication in one year (rec:citationYear, rec:citationCount), as part of a citation record."@en .
 
 rec:PublicationRecord a owl:Class ;
     rdfs:label "Publication record"@en ;
@@ -179,14 +189,20 @@ rec:OrganizationType a owl:Class ;
     rdfs:subClassOf skos:Concept ,
         [ a owl:Restriction ; owl:onProperty skos:inScheme ; owl:someValuesFrom skos:ConceptScheme ] .
 
+rec:Subject a owl:Class ;
+    rdfs:label "Subject"@en ;
+    rdfs:comment "A subject (research area, discipline, topic), as a concept of a subject classification scheme, e.g. the ASJC subject categories used by Scopus (bibliographic-records-asjc-vocabularies.ttl). Concepts of other subject classifications (e.g. Compendex, Web of Science categories, Frascati fields) are also subjects; the scheme is given by skos:inScheme."@en ;
+    rdfs:subClassOf skos:Concept ,
+        [ a owl:Restriction ; owl:onProperty skos:inScheme ; owl:someValuesFrom skos:ConceptScheme ] .
+
 
 #################################################################
 #    Disjointness
 #################################################################
 
-[] a owl:AllDisjointClasses ; owl:members ( rec:Record rec:List rec:ListItem rec:AuthorName rec:Datasource skos:Concept ) .
-[] a owl:AllDisjointClasses ; owl:members ( rec:PublicationRecord rec:AuthorProfile rec:OrganizationProfile rec:Venue rec:VenueIssue ) .
-[] a owl:AllDisjointClasses ; owl:members ( fid:Identifier rec:PublicationType rec:VenueType rec:OrganizationType ) .
+[] a owl:AllDisjointClasses ; owl:members ( rec:Record rec:List rec:ListItem rec:AuthorName rec:Datasource rec:YearlyCitationCount skos:Concept ) .
+[] a owl:AllDisjointClasses ; owl:members ( rec:PublicationRecord rec:AuthorProfile rec:OrganizationProfile rec:Venue rec:VenueIssue rec:CitationRecord ) .
+[] a owl:AllDisjointClasses ; owl:members ( fid:Identifier rec:PublicationType rec:VenueType rec:OrganizationType rec:Subject ) .
 rec:AuthorList owl:disjointWith rec:ReferenceList .
 rec:AuthorItem owl:disjointWith rec:ReferenceItem .
 
@@ -230,7 +246,21 @@ rec:hasIdentifier a owl:ObjectProperty ;
 #    Object properties: publication records
 #################################################################
 
+rec:hasClassification a owl:ObjectProperty ;
+    rdfs:label "has classification"@en ;
+    rdfs:comment "Links a record to a concept of a classification scheme that the source assigns to it: a subject (rec:hasSubject), a publication type (rec:hasPublicationType), a venue type (rec:hasVenueType), an organization type (rec:hasOrganizationType), or any other classification. General property: use its subproperties whenever they apply; the scheme is given by the concept (skos:inScheme). Not functional: a record can be classified in several schemes."@en ;
+    rdfs:domain rec:Record ;
+    rdfs:range skos:Concept .
+
+rec:hasSubject a owl:ObjectProperty ;
+    rdfs:subPropertyOf rec:hasClassification ;
+    rdfs:label "has subject"@en ;
+    rdfs:comment "Links a record to a subject assigned to it by its source, e.g. the ASJC subject categories of a Scopus record (as stated in the record; in Scopus they are assigned to the source title, i.e. the journal, book series or conference proceedings, and repeated in its records). Link to the most specific concepts given by the source (e.g. the ASJC category asjc:1712, not its subject area); broader concepts are reached with skos:broader. Not functional."@en ;
+    rdfs:domain rec:Record ;
+    rdfs:range rec:Subject .
+
 rec:hasPublicationType a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf rec:hasClassification ;
     rdfs:label "has publication type"@en ;
     rdfs:comment "Links a publication record to its publication type."@en ;
     rdfs:domain rec:PublicationRecord ;
@@ -434,6 +464,7 @@ rec:hasOrganizationProfile a owl:ObjectProperty ;
     rdfs:range rec:OrganizationProfile .
 
 rec:hasOrganizationType a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf rec:hasClassification ;
     rdfs:label "has organization type"@en ;
     rdfs:comment "Links an organization profile to its organization type."@en ;
     rdfs:domain rec:OrganizationProfile ;
@@ -464,6 +495,7 @@ rec:isIssueOf a owl:ObjectProperty ;
     rdfs:range rec:Venue .
 
 rec:hasVenueType a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf rec:hasClassification ;
     rdfs:label "has venue type"@en ;
     rdfs:comment "Links a venue to its venue type."@en ;
     rdfs:domain rec:Venue ;
@@ -490,9 +522,9 @@ ac:isWrittenBy a owl:ObjectProperty ;
 
 rec:retrievedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "retrieved at"@en ;
-    rdfs:comment "Date and time at which the record was retrieved from the data source (e.g. Scopus request-time)."@en ;
+    rdfs:comment "Date and time (xsd:dateTime), or date only (xsd:date) when the source gives no time, at which the record was retrieved from the data source (e.g. Scopus request-time, the export date of a citation overview)."@en ;
     rdfs:domain rec:Record ;
-    rdfs:range xsd:dateTime .
+    rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:date xsd:dateTime ) ] .
 
 rec:hasURL a owl:DatatypeProperty ;
     rdfs:label "has URL"@en ;
@@ -502,8 +534,39 @@ rec:hasURL a owl:DatatypeProperty ;
 
 rec:citedByCount a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "cited-by count"@en ;
-    rdfs:comment "Number of citations of the publication according to the source, at retrieval time (see rec:retrievedAt)."@en ;
+    rdfs:comment "Total number of citations of the publication according to the source, at the retrieval time of the citation record (rec:retrievedAt), e.g. the Scopus citedby-count of an article record or the total of a Scopus citation overview."@en ;
+    rdfs:domain rec:CitationRecord ;
+    rdfs:range xsd:nonNegativeInteger .
+
+rec:hasCitationRecord a owl:ObjectProperty ;
+    rdfs:label "has citation record"@en ;
+    rdfs:comment "Links a publication record to a citation record with the citation counts of the publication, retrieved at a given time. A publication record can have several citation records: from different data or APIs (e.g. the citedby-count of the Scopus article record and a Scopus citation overview) and from different retrievals over time."@en ;
+    owl:inverseOf rec:isCitationRecordOf ;
     rdfs:domain rec:PublicationRecord ;
+    rdfs:range rec:CitationRecord .
+
+rec:isCitationRecordOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "is citation record of"@en ;
+    rdfs:comment "Inverse of rec:hasCitationRecord: links a citation record to the publication record whose citations it counts."@en ;
+    rdfs:domain rec:CitationRecord ;
+    rdfs:range rec:PublicationRecord .
+
+rec:hasYearlyCitationCount a owl:ObjectProperty , owl:InverseFunctionalProperty ;
+    rdfs:label "has yearly citation count"@en ;
+    rdfs:comment "Links a citation record to the number of citations received by the publication in one year. At most one per year (checked in SHACL); when present, the yearly counts should add up to the total (rec:citedByCount). Guidance for the mappings: record the years from the first year with citations or the publication year, whichever comes first, up to the year of retrieval, including the years with zero citations; omit the years outside this range (e.g. the zeros before publication or after the retrieval of a fixed export window)."@en ;
+    rdfs:domain rec:CitationRecord ;
+    rdfs:range rec:YearlyCitationCount .
+
+rec:citationYear a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "citation year"@en ;
+    rdfs:comment "The year of a yearly citation count."@en ;
+    rdfs:domain rec:YearlyCitationCount ;
+    rdfs:range xsd:gYear .
+
+rec:citationCount a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "citation count"@en ;
+    rdfs:comment "The number of citations received in the year of a yearly citation count."@en ;
+    rdfs:domain rec:YearlyCitationCount ;
     rdfs:range xsd:nonNegativeInteger .
 
 rec:articleNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
